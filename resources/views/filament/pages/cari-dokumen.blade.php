@@ -4,9 +4,12 @@
             $hasQuery = $this->hasSearchQuery();
             $canManageMarkup = auth()->user()?->hasPermission('evidence.manage_markup');
             $ownSummary = $this->getOwnSubmissionSummary();
+            $checkFileName = is_object($checkFile) && method_exists($checkFile, 'getClientOriginalName')
+                ? $checkFile->getClientOriginalName()
+                : null;
         @endphp
 
-        {{-- Judul Halaman & Pilihan Kategori LK --}}
+        {{-- Judul Halaman & Pilihan Kategori LK (Rata Tengah) --}}
         <div class="cd-header">
             <div class="cd-header-text">
                 <h1 class="cd-title">
@@ -42,9 +45,9 @@
             </div>
         </div>
 
-        {{-- Kotak Pencarian & Filter --}}
-        <form wire:submit.prevent="search" class="studio-search-card studio-fade-in">
-            <div class="studio-search-wrap">
+        {{-- Bar Pencarian Bulat & Chip Filter (Tanpa Kartu) --}}
+        <form wire:submit.prevent="search" class="cd-search-form studio-fade-in">
+            <div class="cd-search-bar">
                 <svg class="studio-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
@@ -52,7 +55,7 @@
                     type="text"
                     wire:model.live.debounce.300ms="query"
                     placeholder="Ketikkan nama dokumen, nomor SK, atau kata kunci..."
-                    class="w-full studio-search-input studio-search-input-with-icon" />
+                    class="studio-search-input" />
                 <div
                     wire:loading.flex
                     wire:target="query"
@@ -62,13 +65,19 @@
                     <span class="studio-spinner" aria-hidden="true"></span>
                     <span>Mencari...</span>
                 </div>
+                <button
+                    type="submit"
+                    class="cd-btn-primary cd-search-submit">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <span>Cari Dokumen</span>
+                </button>
             </div>
 
-            <div class="cd-filter-wrap">
+            <div class="cd-filter-chips">
                 <select
                     wire:model.live="document_type"
                     aria-label="Filter jenis dokumen"
-                    class="w-full studio-filter-pill">
+                    class="cd-chip-select">
                     <option value="">Semua Jenis</option>
                     <option value="SK">Surat Keputusan (SK)</option>
                     <option value="SOP">SOP</option>
@@ -77,52 +86,39 @@
                     <option value="Data">Data / Statistik</option>
                     <option value="Lainnya">Lainnya</option>
                 </select>
-            </div>
 
-            <div class="cd-filter-wrap">
                 <select
                     wire:model.live="year"
                     aria-label="Filter tahun dokumen"
-                    class="w-full studio-filter-pill">
+                    class="cd-chip-select">
                     <option value="">Semua Tahun</option>
                     @for ($y = (int) date('Y'); $y >= 2020; $y--)
                         <option value="{{ $y }}">{{ $y }}</option>
                     @endfor
                 </select>
             </div>
-
-            <div class="cd-search-btn-wrap">
-                <button
-                    type="submit"
-                    class="w-full cd-btn-primary">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <span>Cari Dokumen</span>
-                </button>
-            </div>
         </form>
 
-        {{-- Cek Berkas Sebelum Unggah --}}
-        <div class="studio-check-card studio-fade-in studio-stagger-1">
-            <div class="studio-check-head">
-                <span class="studio-icon-tile studio-icon-tile-blue" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </span>
-                <div>
-                    <h2 class="studio-card-title">
-                        Cek Berkas Sebelum Unggah
-                    </h2>
-                    <p class="studio-card-note">
-                        Pilih berkas untuk mengecek apakah sudah ada di perpustakaan. Berkas tidak disimpan.
-                    </p>
-                </div>
-            </div>
+        {{-- Cek Berkas Sebelum Unggah (Satu Baris Ringkas, Tanpa Kartu) --}}
+        <div class="cd-check-strip studio-fade-in studio-stagger-1">
+            <div class="cd-check-bar">
+                <span class="cd-check-heading">Cek Berkas Sebelum Unggah</span>
 
-            <div class="studio-check-row">
-                <input
-                    type="file"
-                    wire:model="checkFile"
-                    accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png"
-                    class="cd-file-input" />
+                <span class="cd-file-control">
+                    <input
+                        id="cd-check-file-input"
+                        type="file"
+                        wire:model="checkFile"
+                        accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png"
+                        class="cd-file-input" />
+                    <label for="cd-check-file-input" class="cd-file-label">Pilih Berkas</label>
+                </span>
+
+                @if ($checkFileName)
+                    <span class="cd-file-name" title="{{ $checkFileName }}">{{ $checkFileName }}</span>
+                @else
+                    <span class="cd-check-meta">Berkas tidak disimpan</span>
+                @endif
 
                 <button
                     type="button"
@@ -199,11 +195,17 @@
 
         {{-- Tabel Matriks 6 Lembar Kerja (Hanya tampil bila kata kunci pencarian terisi) --}}
         @if (! $hasQuery)
-            <div class="vintage-hint-card studio-fade-in studio-stagger-2">
+            <div class="cd-hint-empty studio-fade-in studio-stagger-2">
                 <div class="cd-hint-icon" aria-hidden="true">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
+                    <div class="cd-hint-books">
+                        <span class="cd-hint-book cd-hint-book-1"></span>
+                        <span class="cd-hint-book cd-hint-book-2"></span>
+                        <span class="cd-hint-book cd-hint-book-3"></span>
+                        <span class="cd-hint-book cd-hint-book-4"></span>
+                        <span class="cd-hint-book cd-hint-book-5"></span>
+                        <span class="cd-hint-book cd-hint-book-6"></span>
+                    </div>
+                    <span class="cd-hint-shelf"></span>
                 </div>
                 <p class="cd-hint-text">
                     Ketik nama dokumen di kotak pencarian untuk melihat dokumen itu ada di Lembar Kerja mana saja.
@@ -214,7 +216,7 @@
                 $matrixData = $this->getMatrixData();
                 $allLks = $matrixData['columns']['internal']->merge($matrixData['columns']['eksternal']);
             @endphp
-            <div class="cd-matrix-card overflow-hidden studio-fade-in studio-stagger-2">
+            <div class="cd-matrix-wrap studio-fade-in studio-stagger-2">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse cd-matrix-table">
                         <thead>

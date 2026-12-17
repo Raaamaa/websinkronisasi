@@ -170,7 +170,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $customCss = (string) file_get_contents(public_path('css/filament-custom.css'));
         $cariView = (string) file_get_contents(resource_path('views/filament/pages/cari-dokumen.blade.php'));
 
-        // Page container, max-width 1120px, 24px section rhythm, no serif heading, no 3D stack
+        // Page container centered, max-width 1120px, 24px rhythm, no serif heading, no 3D stack
         $this->assertStringContainsString('.cd-page', $customCss);
         $this->assertStringContainsString('max-width: 1120px;', $customCss);
         $this->assertStringContainsString('gap: 24px;', $customCss);
@@ -185,38 +185,44 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('studioFloat2', $customCss);
         $this->assertStringNotContainsString('studioFloat3', $customCss);
 
-        // Segmented control (40px, 10px radius, #F3F5F8, padding 4px)
+        // Cardless centered header & pill segmented control below subtitle (#F9C78A / #1B2430)
         $this->assertStringContainsString('.cd-segmented', $customCss);
         $this->assertStringContainsString('height: 40px;', $customCss);
         $this->assertStringContainsString('#F3F5F8', $customCss);
+        $this->assertStringContainsString('text-align: center;', $customCss);
 
-        // Search card (14px radius, 20px padding, 48px inputs/selects/button, 10px radius, 900px breakpoint)
-        $this->assertStringContainsString('border-radius: 14px;', $customCss);
-        $this->assertStringContainsString('rgba(15, 27, 45, 0.08)', $customCss);
+        // Cardless round search bar (max 820px, 68px height, 40px radius) + round chip filters below
+        $this->assertStringContainsString('cd-search-bar', $cariView);
+        $this->assertStringContainsString('cd-filter-chips', $cariView);
+        $this->assertStringContainsString('max-width: 820px;', $customCss);
+        $this->assertStringContainsString('height: 68px;', $customCss);
+        $this->assertStringContainsString('border-radius: 40px;', $customCss);
         $this->assertStringContainsString('0 0 0 3px rgba(0, 119, 182, 0.15)', $customCss);
-        $this->assertStringContainsString('@media (max-width: 899px)', $customCss);
-        $this->assertStringContainsString('height: 48px;', $customCss);
 
-        // Check-file dashed card (1.5px dashed, #FAFBFC, file selector button, 44px secondary button)
-        $this->assertStringContainsString('1.5px dashed', $customCss);
-        $this->assertStringContainsString('#FAFBFC', $customCss);
-        $this->assertStringContainsString('.cd-file-input::file-selector-button', $customCss);
-        $this->assertStringContainsString('height: 44px;', $customCss);
+        // Compact single-row file check with visually hidden focusable input + label "Pilih Berkas"
+        $this->assertStringContainsString('Pilih Berkas', $cariView);
+        $this->assertStringContainsString('cd-file-label', $cariView);
+        $this->assertStringContainsString('cd-check-strip', $cariView);
+        $this->assertStringContainsString('.cd-file-input:focus-visible + .cd-file-label', $customCss);
 
-        // Own summary light bar, hint card 40px padding & 40px magnifying-glass icon circle
+        // Cardless empty hint with 6-LK CSS bookshelf inside cd-hint-icon
+        $this->assertStringContainsString('cd-hint-books', $cariView);
+        $this->assertStringContainsString('cd-hint-book-6', $cariView);
+        $this->assertStringNotContainsString('vintage-hint-card', $cariView);
+        $this->assertStringNotContainsString('vintage-hint-card', $customCss);
         $this->assertStringContainsString('.cd-own-summary', $customCss);
-        $this->assertStringContainsString('.cd-hint-icon', $customCss);
-        $this->assertStringContainsString('padding: 40px;', $customCss);
 
-        // Matrix typography, 12px row spacing, thin hairline divider, green checkmark kept
+        // Cardless matrix typography, 12px row spacing, hairline divider, green checkmark kept
         $this->assertStringContainsString('.cd-matrix-table', $customCss);
         $this->assertStringContainsString('rgba(15, 27, 45, 0.06)', $customCss);
         $this->assertStringContainsString('font-size: 13px !important;', $customCss);
         $this->assertStringContainsString('.vintage-check-btn', $customCss);
 
-        // Dark mode input surface #1B2A3B & WCAG AA contrast checks
+        // Dark mode input surface #1B2A3B, CSS line budget < 2616, WCAG AA contrast checks
         $this->assertStringContainsString('#1B2A3B', $customCss);
         $this->assertStringContainsString('prefers-reduced-motion: reduce', $customCss);
+        $cssLines = substr_count($customCss, "\n") + 1;
+        $this->assertLessThan(2616, $cssLines, "filament-custom.css harus < 2616 baris (saat ini {$cssLines})");
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0077B6', '#FFFFFF'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#00629A'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#526071', '#F3F5F8'));
@@ -234,8 +240,9 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $brandLogo = (string) file_get_contents(resource_path('views/filament/components/brand-logo.blade.php'));
         $sidebarFooterPath = resource_path('views/filament/components/sidebar-footer.blade.php');
 
-        // Sidebar stays left-docked (never topNavigation) and mounts footer hook
+        // Sidebar stays left-docked, fully collapsible on desktop, mounts footer hook
         $this->assertStringNotContainsString('->topNavigation(', $provider);
+        $this->assertStringContainsString('->sidebarFullyCollapsibleOnDesktop()', $provider);
         $this->assertStringContainsString('PanelsRenderHook::SIDEBAR_FOOTER', $provider);
         $this->assertStringContainsString('filament.components.sidebar-footer', $provider);
 
@@ -258,7 +265,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('<a ', $sidebarFooter);
         $this->assertStringNotContainsString('<button', $sidebarFooter);
 
-        // Docked left sidebar geometry, dark blue gradients (light + dark), and menu cutout pill
+        // Docked left sidebar, 52px/12px/22px items, 12% white active pill + 3px #F9C78A left bar
         $this->assertStringContainsString('--sidebar-width: 268px;', $customCss);
         $this->assertStringContainsString('#0C2238', $customCss);
         $this->assertStringContainsString('#123A5E', $customCss);
@@ -267,14 +274,24 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('#C9D8E8', $customCss);
         $this->assertStringContainsString('#B9CBDD', $customCss);
         $this->assertStringContainsString('rgba(255, 255, 255, 0.08)', $customCss);
-        $this->assertStringContainsString('height: 54px !important;', $customCss);
-        $this->assertStringContainsString('border-radius: 27px 0 0 27px !important;', $customCss);
-        $this->assertStringContainsString('.fi-sidebar-item.fi-active .fi-sidebar-item-button::before', $customCss);
-        $this->assertStringContainsString('.fi-sidebar-item.fi-active .fi-sidebar-item-button::after', $customCss);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.12)', $customCss);
+        $this->assertStringContainsString('height: 52px !important;', $customCss);
+        $this->assertStringContainsString('width: 22px !important;', $customCss);
+        $this->assertStringContainsString('width: 3px;', $customCss);
+        $this->assertStringContainsString('gap: 6px !important;', $customCss);
+        $this->assertStringContainsString('.fi-topbar-open-sidebar-btn', $customCss);
         $this->assertStringContainsString('width: 34px;', $customCss);
         $this->assertStringContainsString('font-size: 12.5px !important;', $customCss);
         $this->assertStringContainsString('width: 96px;', $customCss);
         $this->assertStringContainsString('pointer-events: none;', $customCss);
+
+        // Profile dropdown: 240px width, 6px padding, 44px/10px items, 36px/10px theme buttons, no oval buttons
+        $this->assertStringContainsString('width: 240px !important;', $customCss);
+        $this->assertStringContainsString('.fi-dropdown-list-item', $customCss);
+        $this->assertStringContainsString('.fi-theme-switcher-btn', $customCss);
+        $this->assertStringContainsString('#F1F5F9', $customCss);
+        $this->assertStringContainsString('height: 36px !important;', $customCss);
+        $this->assertStringNotContainsString(".fi-user-menu button,\n", $customCss);
 
         // Cari Dokumen LK tabs: pill with active #F9C78A bg and #1B2430 ink
         $this->assertStringContainsString('#F9C78A', $customCss);
@@ -282,9 +299,10 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('--cd-seg-active-bg: #F9C78A;', $customCss);
         $this->assertStringContainsString('--cd-seg-active-ink: #1B2430;', $customCss);
 
-        // Dead old floating-glass sidebar CSS deleted
+        // Dead old sidebar CSS deleted (including concave cutout & floating 24px radius)
         $this->assertStringNotContainsString('aside.fi-sidebar::before', $customCss);
         $this->assertStringNotContainsString('border-radius: 24px', $customCss);
+        $this->assertStringNotContainsString('border-radius: 27px 0 0 27px', $customCss);
         $this->assertStringNotContainsString('calc(100vh - 24px)', $customCss);
         $this->assertStringNotContainsString('--nav-active-from', $customCss);
         $this->assertStringNotContainsString('--sidebar-active-border', $customCss);
@@ -295,7 +313,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#B9CBDD', '#123A5E'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#C9D8E8', '#123A5E'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#1B2430', '#F9C78A'));
-        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0077B6', '#F6F8FA'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0F1B2D', '#F1F5F9'));
     }
 
     private function calculateContrastRatio(string $hex1, string $hex2): float

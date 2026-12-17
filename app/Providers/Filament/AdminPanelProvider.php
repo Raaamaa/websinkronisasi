@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('images/logo-bps-tegal.png'))
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarWidth('16rem')
+            ->sidebarFullyCollapsibleOnDesktop()
             ->homeUrl(fn (): string => auth()->user()?->homeUrl() ?? '/login')
             ->darkMode(true)
             ->font('system-ui', provider: LocalFontProvider::class)
