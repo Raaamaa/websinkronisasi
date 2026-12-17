@@ -89,6 +89,9 @@ class CariDokumenLivewireTest extends TestCase
     {
         $responsePegawai = $this->actingAs($this->pegawai)->get(CariDokumenPage::getUrl());
         $responsePegawai->assertOk();
+        $responsePegawai->assertSee('Perpustakaan bukti dukung');
+        $responsePegawai->assertSee('sb-books', false);
+        $responsePegawai->assertSee('sb-accent-bar', false);
     }
 
     public function test_inactive_user_is_blocked_from_cari_dokumen(): void

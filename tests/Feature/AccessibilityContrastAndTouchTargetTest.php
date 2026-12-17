@@ -99,7 +99,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $backdropCount = preg_match_all('/^\s*backdrop-filter:\s*blur\(/m', $customCss)
             + preg_match_all('/^\s*backdrop-filter:\s*blur\(/m', $loginView);
         $this->assertLessThanOrEqual(5, $backdropCount);
-        $this->assertGreaterThanOrEqual(4, $backdropCount);
+        $this->assertGreaterThanOrEqual(3, $backdropCount);
 
         // Login stays light (not tied to prefers-color-scheme or html.dark) with centered glass card over building photo
         $this->assertStringNotContainsString('prefers-color-scheme: dark', $loginView);
@@ -153,7 +153,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('--lk-kip-bg', $customCss);
         $this->assertStringContainsString('[data-lk="KIP"]', $customCss);
         $this->assertStringContainsString('[data-lk="DATA_SEKUNDER"]', $customCss);
-        $this->assertStringContainsString('border-radius: 24px', $customCss);
+        $this->assertStringContainsString('border-radius: 0 !important;', $customCss);
         $this->assertStringContainsString('max-width: 1280px', $customCss);
         $this->assertStringNotContainsString('border-left: 3px solid', $customCss);
 
@@ -225,6 +225,77 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#9DB0C4', '#1B2A3B'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#4DB8EE', '#152231'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#2D7B16'));
+    }
+
+    public function test_docked_gradient_sidebar_footer_shelf_and_amber_pill_tabs(): void
+    {
+        $customCss = (string) file_get_contents(public_path('css/filament-custom.css'));
+        $provider = (string) file_get_contents(app_path('Providers/Filament/AdminPanelProvider.php'));
+        $brandLogo = (string) file_get_contents(resource_path('views/filament/components/brand-logo.blade.php'));
+        $sidebarFooterPath = resource_path('views/filament/components/sidebar-footer.blade.php');
+
+        // Sidebar stays left-docked (never topNavigation) and mounts footer hook
+        $this->assertStringNotContainsString('->topNavigation(', $provider);
+        $this->assertStringContainsString('PanelsRenderHook::SIDEBAR_FOOTER', $provider);
+        $this->assertStringContainsString('filament.components.sidebar-footer', $provider);
+
+        // Brand header markup
+        $this->assertStringContainsString('sb-brand', $brandLogo);
+        $this->assertStringContainsString('sb-logo-box', $brandLogo);
+        $this->assertStringContainsString('sb-logo-img', $brandLogo);
+        $this->assertStringContainsString('sb-wordmark', $brandLogo);
+        $this->assertStringContainsString('sb-sub', $brandLogo);
+        $this->assertStringContainsString('sb-accent-bar', $brandLogo);
+
+        // Decorative 6-book mini shelf footer (non-clickable, aria-hidden on books)
+        $this->assertFileExists($sidebarFooterPath);
+        $sidebarFooter = (string) file_get_contents($sidebarFooterPath);
+        $this->assertStringContainsString('aria-hidden="true"', $sidebarFooter);
+        $this->assertStringContainsString('Perpustakaan bukti dukung', $sidebarFooter);
+        for ($i = 1; $i <= 6; $i++) {
+            $this->assertStringContainsString("sb-book-{$i}", $sidebarFooter);
+        }
+        $this->assertStringNotContainsString('<a ', $sidebarFooter);
+        $this->assertStringNotContainsString('<button', $sidebarFooter);
+
+        // Docked left sidebar geometry, dark blue gradients (light + dark), and menu cutout pill
+        $this->assertStringContainsString('--sidebar-width: 268px;', $customCss);
+        $this->assertStringContainsString('#0C2238', $customCss);
+        $this->assertStringContainsString('#123A5E', $customCss);
+        $this->assertStringContainsString('#081A2C', $customCss);
+        $this->assertStringContainsString('#0C2945', $customCss);
+        $this->assertStringContainsString('#C9D8E8', $customCss);
+        $this->assertStringContainsString('#B9CBDD', $customCss);
+        $this->assertStringContainsString('rgba(255, 255, 255, 0.08)', $customCss);
+        $this->assertStringContainsString('height: 54px !important;', $customCss);
+        $this->assertStringContainsString('border-radius: 27px 0 0 27px !important;', $customCss);
+        $this->assertStringContainsString('.fi-sidebar-item.fi-active .fi-sidebar-item-button::before', $customCss);
+        $this->assertStringContainsString('.fi-sidebar-item.fi-active .fi-sidebar-item-button::after', $customCss);
+        $this->assertStringContainsString('width: 34px;', $customCss);
+        $this->assertStringContainsString('font-size: 12.5px !important;', $customCss);
+        $this->assertStringContainsString('width: 96px;', $customCss);
+        $this->assertStringContainsString('pointer-events: none;', $customCss);
+
+        // Cari Dokumen LK tabs: pill with active #F9C78A bg and #1B2430 ink
+        $this->assertStringContainsString('#F9C78A', $customCss);
+        $this->assertStringContainsString('#1B2430', $customCss);
+        $this->assertStringContainsString('--cd-seg-active-bg: #F9C78A;', $customCss);
+        $this->assertStringContainsString('--cd-seg-active-ink: #1B2430;', $customCss);
+
+        // Dead old floating-glass sidebar CSS deleted
+        $this->assertStringNotContainsString('aside.fi-sidebar::before', $customCss);
+        $this->assertStringNotContainsString('border-radius: 24px', $customCss);
+        $this->assertStringNotContainsString('calc(100vh - 24px)', $customCss);
+        $this->assertStringNotContainsString('--nav-active-from', $customCss);
+        $this->assertStringNotContainsString('--sidebar-active-border', $customCss);
+        $this->assertStringNotContainsString('.studio-wordmark', $customCss);
+
+        // WCAG AA contrast verification
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#0C2238'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#B9CBDD', '#123A5E'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#C9D8E8', '#123A5E'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#1B2430', '#F9C78A'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0077B6', '#F6F8FA'));
     }
 
     private function calculateContrastRatio(string $hex1, string $hex2): float

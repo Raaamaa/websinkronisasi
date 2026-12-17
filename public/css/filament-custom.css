@@ -72,15 +72,30 @@
     --glass-border: rgba(255, 255, 255, 0.85);
     --glass-subtle-bg: rgba(246, 248, 250, 0.82);
     --glass-segment-bg: rgba(230, 236, 243, 0.80);
-    --sidebar-active-bg: #E6F4FC;
-    --sidebar-active-border: rgba(0, 119, 182, 0.20);
-    --sidebar-hover-bg: rgba(0, 147, 221, 0.07);
+    --sidebar-width: 268px;
+    --sidebar-bg: linear-gradient(180deg, #0C2238 0%, #123A5E 100%);
+    --sidebar-ink: #C9D8E8;
+    --sidebar-ink-strong: #FFFFFF;
+    --sidebar-subtitle: #B9CBDD;
+    --sidebar-logo-bg: #FFFFFF;
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+    --sidebar-active-bg: var(--color-paper);
+    --sidebar-active-ink: var(--color-ink);
+    --sidebar-active-icon: #0077B6;
+    --sidebar-focus: #67C5F5;
+    --sidebar-accent-bar: linear-gradient(90deg, #0093DD 0 33.333%, #EB891B 33.333% 66.666%, #68B92E 66.666% 100%);
+    --sidebar-book-1: #0093DD;
+    --sidebar-book-2: #EB891B;
+    --sidebar-book-3: #68B92E;
+    --sidebar-book-4: #8B7AE8;
+    --sidebar-book-5: #E06D53;
+    --sidebar-book-6: #2EB596;
+    --sidebar-shelf-bg: rgba(255, 255, 255, 0.22);
+    --sidebar-footer-border: rgba(255, 255, 255, 0.10);
     --row-hover-bg: rgba(0, 147, 221, 0.06);
     --track-bg: rgba(0, 147, 221, 0.08);
     --seg-active-bg: #FFFFFF;
     --seg-active-ink: #00629A;
-    --nav-active-from: #E6F4FC;
-    --nav-active-to: #F4FAFE;
     --accent-bar: linear-gradient(90deg, #0093DD 0 60%, #EB891B 60% 80%, #68B92E 80% 100%);
     --lift-shadow: 0 1px 2px rgba(15, 27, 45, 0.08), 0 6px 14px -6px rgba(0, 98, 154, 0.30);
     --btn-primary-from: #0077B6;
@@ -132,9 +147,8 @@
     --cd-border-row: rgba(15, 27, 45, 0.06);
     --cd-focus-border: #0077B6;
     --cd-focus-ring: 0 0 0 3px rgba(0, 119, 182, 0.15);
-    --cd-seg-active-bg: #FFFFFF;
-    --cd-seg-active-ink: #0077B6;
-    --cd-seg-shadow: 0 1px 3px rgba(15, 27, 45, 0.08), 0 1px 2px rgba(15, 27, 45, 0.05);
+    --cd-seg-active-bg: #F9C78A;
+    --cd-seg-active-ink: #1B2430;
     --cd-accent: #0077B6;
     --cd-accent-hover: #00629A;
     --cd-accent-soft: #E6F4FC;
@@ -198,15 +212,14 @@ html.dark {
     --glass-border: rgba(234, 241, 248, 0.14);
     --glass-subtle-bg: rgba(28, 45, 64, 0.72);
     --glass-segment-bg: rgba(21, 34, 49, 0.85);
-    --sidebar-active-bg: rgba(0, 147, 221, 0.18);
-    --sidebar-active-border: rgba(77, 184, 238, 0.25);
-    --sidebar-hover-bg: rgba(234, 241, 248, 0.06);
+    --sidebar-bg: linear-gradient(180deg, #081A2C 0%, #0C2945 100%);
+    --sidebar-active-bg: var(--color-paper);
+    --sidebar-active-ink: var(--color-ink);
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
     --row-hover-bg: rgba(0, 147, 221, 0.10);
     --track-bg: rgba(234, 241, 248, 0.07);
     --seg-active-bg: #1C2D40;
     --seg-active-ink: #8FD4FF;
-    --nav-active-from: rgba(0, 147, 221, 0.22);
-    --nav-active-to: rgba(0, 147, 221, 0.08);
     --accent-bar: linear-gradient(90deg, #38BDF8 0 60%, #F59E35 60% 80%, #7ED044 80% 100%);
     --lift-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
     --btn-primary-from: #0077B6;
@@ -255,9 +268,8 @@ html.dark {
     --cd-border-row: rgba(234, 241, 248, 0.08);
     --cd-focus-border: #4DB8EE;
     --cd-focus-ring: 0 0 0 3px rgba(77, 184, 238, 0.25);
-    --cd-seg-active-bg: #152231;
-    --cd-seg-active-ink: #4DB8EE;
-    --cd-seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+    --cd-seg-active-bg: #F9C78A;
+    --cd-seg-active-ink: #1B2430;
     --cd-accent: #0077B6;
     --cd-accent-hover: #00629A;
     --cd-accent-soft: #132B42;
@@ -341,12 +353,6 @@ h3,
 .fi-page h1,
 h1.vintage-serif-heading {
     font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem) !important;
-}
-
-.studio-wordmark {
-    font-family: var(--font-serif) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.025em;
 }
 
 /* Keep header actions visible (e.g. Unggah Bukti on /admin/evidence-documents); hide only redundant title/breadcrumbs */
@@ -450,115 +456,279 @@ input:focus-visible {
     border-radius: 50% !important;
 }
 
-/* --- FLOATING SIDEBAR & TRANSPARENT TOPBAR (GLASS ON ::before SO DROPDOWNS ARE NEVER TRAPPED) --- */
-aside.fi-sidebar {
-    background-color: transparent !important;
-    border-right: none !important;
+/* --- DOCKED GRADIENT SIDEBAR & TRANSPARENT TOPBAR --- */
+aside.fi-sidebar,
+html.dark aside.fi-sidebar {
+    width: var(--sidebar-width) !important;
+    background: var(--sidebar-bg) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
     box-shadow: none !important;
-    border-radius: 24px !important;
-    margin: 12px !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-shadow: 0 0 #0000 !important;
     overflow: hidden;
 }
 
-@media (min-width: 1024px) {
-    aside.fi-sidebar {
-        height: calc(100vh - 24px) !important;
-        top: 12px !important;
-    }
-}
-
-aside.fi-sidebar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 24px;
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(10px) saturate(140%);
-    border: var(--rule-hair) solid var(--glass-border);
-    box-shadow: var(--shadow-soft);
-}
-
-.fi-main-sidebar,
 aside.fi-sidebar .fi-sidebar-header,
 aside.fi-sidebar .fi-sidebar-nav,
-html.dark .fi-main-sidebar,
 html.dark aside.fi-sidebar .fi-sidebar-header,
 html.dark aside.fi-sidebar .fi-sidebar-nav {
+    background: transparent !important;
     background-color: transparent !important;
 }
 
 aside.fi-sidebar .fi-sidebar-header,
 html.dark aside.fi-sidebar .fi-sidebar-header {
-    border-bottom: var(--rule-hair) solid var(--border-warm) !important;
-    height: 4rem !important;
-    min-height: 4rem !important;
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-shadow: 0 0 #0000 !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 24px 20px 18px !important;
+}
+
+aside.fi-sidebar .fi-sidebar-header a {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+aside.fi-sidebar .fi-logo {
+    height: auto !important;
+    display: block !important;
+}
+
+/* Brand header: 34px BPS logo in 14px white box, ELKA 24/700, BPS italic, 96x3 accent bar */
+.sb-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.sb-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sb-logo-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: var(--sidebar-logo-bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sb-logo-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    display: block;
+}
+
+.sb-brand-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+}
+
+.sb-wordmark {
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--sidebar-ink-strong) !important;
+}
+
+.sb-sub {
+    margin-top: 2px;
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--sidebar-subtitle) !important;
+}
+
+.sb-accent-bar {
+    display: block;
+    width: 96px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--sidebar-accent-bar);
+}
+
+/* Navigation list: flush right so active pill merges cleanly into page background */
+aside.fi-sidebar .fi-sidebar-nav {
+    padding: 22px 0 22px 14px !important;
+    gap: 8px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: auto !important;
+}
+
+aside.fi-sidebar .fi-sidebar-nav-groups {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 8px !important;
+}
+
+aside.fi-sidebar .fi-sidebar-group {
+    gap: 8px !important;
+}
+
+aside.fi-sidebar .fi-sidebar-group-label {
+    color: var(--sidebar-subtitle) !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+
+aside.fi-sidebar .fi-sidebar-group-items {
+    gap: 8px !important;
 }
 
 aside.fi-sidebar .fi-sidebar-item {
-    margin-bottom: 0.25rem !important;
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item.fi-active,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active {
+    z-index: 2;
 }
 
 aside.fi-sidebar .fi-sidebar-item-button {
-    min-height: 48px !important;
-    padding: 0.75rem 1rem !important;
-    border-radius: var(--radius-control) !important;
+    position: relative;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 16px !important;
+    gap: 12px !important;
     border: none !important;
-    transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), background-color 180ms var(--ease-out) !important;
-}
-
-aside.fi-sidebar .fi-sidebar-item-button:active {
-    transform: scale(0.97);
+    box-shadow: none !important;
+    overflow: visible !important;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out) !important;
 }
 
 aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button,
-aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button .fi-sidebar-item-label,
-aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button span,
-aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label {
-    font-weight: 600 !important;
-    font-size: 1rem !important;
-    color: var(--text-main) !important;
+html.dark aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button {
+    margin-right: 14px;
+    border-radius: 12px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--sidebar-ink) !important;
 }
 
-aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button .fi-sidebar-item-icon,
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button span {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: var(--sidebar-ink) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-icon,
 aside.fi-sidebar .fi-sidebar-item:not(.fi-active) svg {
-    color: var(--text-secondary) !important;
+    width: 20px;
+    height: 20px;
+    color: var(--sidebar-ink) !important;
 }
 
-aside.fi-sidebar .fi-sidebar-item-button:hover {
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover,
+html.dark aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover {
     background-color: var(--sidebar-hover-bg) !important;
 }
 
-aside.fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
-    color: var(--btn-primary-from) !important;
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+    color: var(--sidebar-ink-strong) !important;
 }
 
+aside.fi-sidebar .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:active {
+    transform: translateY(1px);
+}
+
+/* Active menu pill: left pill merging seamlessly into page content with concave top/bottom fillets */
 aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
-aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button {
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button,
+html.dark aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+html.dark aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button,
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button:hover,
+html.dark aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button:hover {
+    margin-right: 0 !important;
+    padding-right: 18px !important;
+    border-radius: 27px 0 0 27px !important;
+    background: var(--sidebar-active-bg) !important;
     background-color: var(--sidebar-active-bg) !important;
-    color: var(--text-main) !important;
-    border: none !important;
+    color: var(--sidebar-active-ink) !important;
     box-shadow: none !important;
 }
 
-aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button .fi-sidebar-item-icon,
-aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon {
-    color: var(--btn-primary-from) !important;
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button::before,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -20px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 0 0, transparent 20px, var(--sidebar-active-bg) 20.5px);
+    pointer-events: none;
 }
 
-html.dark aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button .fi-sidebar-item-icon,
-html.dark aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon {
-    color: var(--bps-blue) !important;
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button::after,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 0 100%, transparent 20px, var(--sidebar-active-bg) 20.5px);
+    pointer-events: none;
 }
 
-aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button .fi-sidebar-item-label,
-aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-icon,
+html.dark aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+html.dark aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--sidebar-active-icon) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-label,
 aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button span {
-    color: var(--text-main) !important;
+    font-size: 15px !important;
     font-weight: 700 !important;
+    color: var(--sidebar-active-ink) !important;
+}
+
+/* Keyboard focus visibility on dark sidebar vs light/dark active pill */
+aside.fi-sidebar a:focus-visible,
+aside.fi-sidebar button:focus-visible {
+    outline: 2px solid var(--sidebar-focus) !important;
+    outline-offset: -2px !important;
+    box-shadow: none !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button:focus-visible,
+aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button:focus-visible {
+    outline: 2px solid var(--color-focus) !important;
+    outline-offset: -2px !important;
+    box-shadow: none !important;
 }
 
 aside.fi-sidebar .fi-badge {
@@ -566,9 +736,111 @@ aside.fi-sidebar .fi-badge {
     color: var(--lk-pekppp-text) !important;
     border: var(--rule-hair) solid var(--lk-pekppp-border) !important;
     font-weight: 700 !important;
-    font-size: 0.75rem !important;
+    font-size: 12px !important;
     border-radius: var(--radius-pill) !important;
-    padding: 0.15rem 0.55rem !important;
+    padding: 2px 8px !important;
+}
+
+/* Mobile drawer: full pill active item without right-edge concave cutout over scrim */
+@media (max-width: 1023px) {
+    aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+    aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button,
+    html.dark aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
+    html.dark aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button {
+        margin-right: 14px !important;
+        border-radius: var(--radius-pill) !important;
+    }
+
+    aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button::before,
+    aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button::after,
+    aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button::before,
+    aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button::after {
+        display: none;
+    }
+}
+
+/* Decorative 6-LK mini bookshelf footer */
+.sb-footer {
+    flex-shrink: 0;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--sidebar-footer-border);
+    pointer-events: none;
+    user-select: none;
+}
+
+.sb-shelf-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sb-books {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    padding-left: 4px;
+    height: 26px;
+}
+
+.sb-book {
+    display: inline-block;
+    border-radius: 2px 2px 0 0;
+}
+
+.sb-book-1 {
+    width: 7px;
+    height: 24px;
+    background-color: var(--sidebar-book-1);
+}
+
+.sb-book-2 {
+    width: 8px;
+    height: 20px;
+    background-color: var(--sidebar-book-2);
+}
+
+.sb-book-3 {
+    width: 7px;
+    height: 26px;
+    background-color: var(--sidebar-book-3);
+}
+
+.sb-book-4 {
+    width: 7px;
+    height: 22px;
+    background-color: var(--sidebar-book-4);
+}
+
+.sb-book-5 {
+    width: 8px;
+    height: 19px;
+    background-color: var(--sidebar-book-5);
+}
+
+.sb-book-6 {
+    width: 7px;
+    height: 23px;
+    margin-left: 2px;
+    background-color: var(--sidebar-book-6);
+    transform: rotate(-8deg);
+    transform-origin: bottom left;
+}
+
+.sb-shelf-bar {
+    display: block;
+    width: 72px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background-color: var(--sidebar-shelf-bg);
+}
+
+.sb-footer-caption {
+    margin: 8px 0 0;
+    font-family: var(--font-sans) !important;
+    font-size: 12.5px !important;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sidebar-subtitle);
 }
 
 .fi-topbar {
@@ -581,7 +853,7 @@ aside.fi-sidebar .fi-badge {
     box-shadow: none !important;
     height: 4rem !important;
     min-height: 4rem !important;
-    margin-top: 12px;
+    margin-top: 0;
 }
 
 .fi-topbar::before {
@@ -662,7 +934,6 @@ button.vintage-card:hover {
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-    aside.fi-sidebar::before,
     .studio-glass-search,
     .studio-glass-check {
         background-color: var(--bg-surface) !important;
@@ -1760,8 +2031,7 @@ button[wire\:click^="setTab"].bg-sky-600 {
     line-height: 1.5;
 }
 
-.fi-main .text-xs,
-aside.fi-sidebar .text-xs {
+.fi-main .text-xs {
     font-size: 0.9375rem;
     line-height: 1.5;
 }
@@ -1824,37 +2094,9 @@ aside.fi-sidebar .text-xs {
     margin: 0;
 }
 
-/* Sidebar: item lega, aktif jelas, hover lembut */
-aside.fi-sidebar .fi-sidebar-nav {
-    padding: 1rem 0.75rem !important;
-}
-
-aside.fi-sidebar .fi-sidebar-item-button {
-    gap: 0.75rem;
-}
-
-aside.fi-sidebar .fi-sidebar-item .fi-sidebar-item-label,
-aside.fi-sidebar .fi-sidebar-item-button span {
-    font-size: 1rem !important;
-}
-
-aside.fi-sidebar .fi-sidebar-item-icon {
-    transition: transform 180ms var(--ease-out);
-}
-
-aside.fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
-    transform: translateX(2px);
-}
-
-aside.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-button,
-aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button {
-    background: linear-gradient(90deg, var(--nav-active-from), var(--nav-active-to)) !important;
-    box-shadow: var(--lift-shadow) !important;
-}
-
 /* Avatar topbar: bulat, bingkai tipis, membesar halus saat hover */
 .fi-user-menu .fi-avatar {
-    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3px var(--sidebar-active-border);
+    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3px var(--cd-border-strong);
     transition: transform 180ms var(--ease-out);
 }
 
@@ -1960,18 +2202,18 @@ aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button
     color: var(--text-secondary);
 }
 
-/* Segmented control: 40px, 10px radius, #F3F5F8 padding 4px */
+/* Tab Semua LK / Internal / Eksternal: pil, aktif #F9C78A teks #1B2430 */
 .cd-segmented {
     display: inline-flex;
     flex-wrap: nowrap;
     flex-shrink: 0;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     height: 40px;
     padding: 4px;
     max-width: 100%;
     overflow-x: auto;
-    border-radius: 10px;
+    border-radius: var(--radius-pill);
     background-color: var(--cd-input-bg);
     border: none;
 }
@@ -1982,9 +2224,9 @@ aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button
     justify-content: center;
     height: 32px;
     min-height: 32px;
-    padding: 0 14px;
+    padding: 0 16px;
     border: none;
-    border-radius: 7px;
+    border-radius: var(--radius-pill);
     background-color: transparent;
     color: var(--text-secondary);
     font-family: var(--font-sans);
@@ -2007,7 +2249,8 @@ aside.fi-sidebar .fi-sidebar-item.fi-sidebar-item-active .fi-sidebar-item-button
 .cd-seg-btn-active {
     background-color: var(--cd-seg-active-bg);
     color: var(--cd-seg-active-ink);
-    box-shadow: var(--cd-seg-shadow);
+    font-weight: 700;
+    box-shadow: none;
 }
 
 .cd-seg-btn-active:hover {
