@@ -113,6 +113,11 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('Cari Cepat', $loginView);
         $this->assertStringNotContainsString('login-doc-stack', $loginView);
         $this->assertMatchesRegularExpression('/<section[^>]*class="login-card"[^>]*>.*?class="login-brand".*?id="login-heading".*?<\/section>/s', $loginView);
+        $this->assertStringContainsString('#0C2238', $loginView);
+        $this->assertStringContainsString('Perpustakaan bukti dukung', $loginView);
+        $this->assertStringNotContainsString('Masuk ke ELKA', $loginView);
+        $this->assertStringNotContainsString('<details', $loginView);
+        $this->assertStringNotContainsString('class="login-divider"', $loginView);
         $this->assertStringNotContainsString('Silakan masuk memakai akun', $loginView);
         $this->assertStringNotContainsString('drop-shadow', $loginView);
         $this->assertStringNotContainsString('text-shadow', $loginView);
