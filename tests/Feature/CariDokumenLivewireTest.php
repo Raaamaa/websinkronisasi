@@ -177,7 +177,14 @@ class CariDokumenLivewireTest extends TestCase
     {
         Livewire::actingAs($this->admin)
             ->test(CariDokumenPage::class)
-            ->assertSeeHtml('min-h-[56px]')
+            ->assertSeeHtml('cd-page')
+            ->assertSeeHtml('cd-title')
+            ->assertSeeHtml('cd-segmented')
+            ->assertSeeHtml('cd-btn-primary')
+            ->assertSeeHtml('cd-file-input')
+            ->assertSeeHtml('cd-btn-secondary')
+            ->assertDontSeeHtml('min-h-[56px]')
+            ->assertDontSeeHtml('vintage-serif-heading')
             ->assertSee('Cari Dokumen Bukti Dukung');
     }
 
@@ -661,7 +668,9 @@ class CariDokumenLivewireTest extends TestCase
             ->assertSeeHtml('wire:target="query"')
             ->assertSeeHtml('Mencari...')
             ->assertSeeHtml('aria-hidden="true"')
-            ->assertSeeHtml('studio-doc-stack')
+            ->assertSeeHtml('cd-hint-icon')
+            ->assertDontSeeHtml('studio-doc-stack')
+            ->assertDontSeeHtml('studio-doc-sheet')
             ->assertSee('Ketik nama dokumen di kotak pencarian untuk melihat dokumen itu ada di Lembar Kerja mana saja.')
             ->set('query', $doc->document_name)
             ->assertSee('Dokumen Bukti Dukung Resmi')

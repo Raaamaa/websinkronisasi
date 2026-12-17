@@ -165,6 +165,68 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('clamp(1.75rem, 2.2vw + 1rem, 2.5rem)', $customCss);
     }
 
+    public function test_cari_dokumen_minimalist_polish_rules_and_dead_css_cleanup(): void
+    {
+        $customCss = (string) file_get_contents(public_path('css/filament-custom.css'));
+        $cariView = (string) file_get_contents(resource_path('views/filament/pages/cari-dokumen.blade.php'));
+
+        // Page container, max-width 1120px, 24px section rhythm, no serif heading, no 3D stack
+        $this->assertStringContainsString('.cd-page', $customCss);
+        $this->assertStringContainsString('max-width: 1120px;', $customCss);
+        $this->assertStringContainsString('gap: 24px;', $customCss);
+        $this->assertStringContainsString('h1.cd-title', $customCss);
+        $this->assertStringContainsString('font-size: 24px !important;', $customCss);
+        $this->assertStringNotContainsString('vintage-serif-heading', $cariView);
+        $this->assertStringNotContainsString('studio-doc-stack', $cariView);
+        $this->assertStringNotContainsString('studio-doc-sheet', $cariView);
+        $this->assertStringNotContainsString('studio-doc-stack', $customCss);
+        $this->assertStringNotContainsString('studio-doc-sheet', $customCss);
+        $this->assertStringNotContainsString('studioFloat1', $customCss);
+        $this->assertStringNotContainsString('studioFloat2', $customCss);
+        $this->assertStringNotContainsString('studioFloat3', $customCss);
+
+        // Segmented control (40px, 10px radius, #F3F5F8, padding 4px)
+        $this->assertStringContainsString('.cd-segmented', $customCss);
+        $this->assertStringContainsString('height: 40px;', $customCss);
+        $this->assertStringContainsString('#F3F5F8', $customCss);
+
+        // Search card (14px radius, 20px padding, 48px inputs/selects/button, 10px radius, 900px breakpoint)
+        $this->assertStringContainsString('border-radius: 14px;', $customCss);
+        $this->assertStringContainsString('rgba(15, 27, 45, 0.08)', $customCss);
+        $this->assertStringContainsString('0 0 0 3px rgba(0, 119, 182, 0.15)', $customCss);
+        $this->assertStringContainsString('@media (max-width: 899px)', $customCss);
+        $this->assertStringContainsString('height: 48px;', $customCss);
+
+        // Check-file dashed card (1.5px dashed, #FAFBFC, file selector button, 44px secondary button)
+        $this->assertStringContainsString('1.5px dashed', $customCss);
+        $this->assertStringContainsString('#FAFBFC', $customCss);
+        $this->assertStringContainsString('.cd-file-input::file-selector-button', $customCss);
+        $this->assertStringContainsString('height: 44px;', $customCss);
+
+        // Own summary light bar, hint card 40px padding & 40px magnifying-glass icon circle
+        $this->assertStringContainsString('.cd-own-summary', $customCss);
+        $this->assertStringContainsString('.cd-hint-icon', $customCss);
+        $this->assertStringContainsString('padding: 40px;', $customCss);
+
+        // Matrix typography, 12px row spacing, thin hairline divider, green checkmark kept
+        $this->assertStringContainsString('.cd-matrix-table', $customCss);
+        $this->assertStringContainsString('rgba(15, 27, 45, 0.06)', $customCss);
+        $this->assertStringContainsString('font-size: 13px !important;', $customCss);
+        $this->assertStringContainsString('.vintage-check-btn', $customCss);
+
+        // Dark mode input surface #1B2A3B & WCAG AA contrast checks
+        $this->assertStringContainsString('#1B2A3B', $customCss);
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $customCss);
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0077B6', '#FFFFFF'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#00629A'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#526071', '#F3F5F8'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#00629A', '#F3F5F8'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#EAF1F8', '#1B2A3B'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#9DB0C4', '#1B2A3B'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#4DB8EE', '#152231'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#2D7B16'));
+    }
+
     private function calculateContrastRatio(string $hex1, string $hex2): float
     {
         $l1 = $this->relativeLuminance($hex1);

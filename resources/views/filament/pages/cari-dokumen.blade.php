@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <div class="space-y-6">
+    <div class="cd-page">
         @php
             $hasQuery = $this->hasSearchQuery();
             $canManageMarkup = auth()->user()?->hasPermission('evidence.manage_markup');
@@ -7,40 +7,43 @@
         @endphp
 
         {{-- Judul Halaman & Pilihan Kategori LK --}}
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 studio-header-band">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-bold vintage-serif-heading">
+        <div class="cd-header">
+            <div class="cd-header-text">
+                <h1 class="cd-title">
                     Cari Dokumen Bukti Dukung
                 </h1>
-                <p class="text-base vintage-muted mt-1">
+                <p class="cd-subtitle">
                     Ketik nama atau nomor dokumen. Klik tanda centang hijau (✔) untuk mengunduh berkas.
                 </p>
             </div>
 
-            <div class="studio-segmented">
+            <div class="cd-segmented" role="group" aria-label="Filter kategori Lembar Kerja">
                 <button
                     type="button"
                     wire:click="setCategory(null)"
-                    class="studio-tab px-4 py-2.5 text-sm font-bold cursor-pointer {{ $category === null ? 'vintage-btn-primary' : 'vintage-btn-secondary' }}">
+                    aria-pressed="{{ $category === null ? 'true' : 'false' }}"
+                    class="cd-seg-btn {{ $category === null ? 'cd-seg-btn-active' : '' }}">
                     Semua LK
                 </button>
                 <button
                     type="button"
                     wire:click="setCategory('internal')"
-                    class="studio-tab px-4 py-2.5 text-sm font-bold cursor-pointer {{ $category === 'internal' ? 'vintage-btn-primary' : 'vintage-btn-secondary' }}">
+                    aria-pressed="{{ $category === 'internal' ? 'true' : 'false' }}"
+                    class="cd-seg-btn {{ $category === 'internal' ? 'cd-seg-btn-active' : '' }}">
                     Internal
                 </button>
                 <button
                     type="button"
                     wire:click="setCategory('eksternal')"
-                    class="studio-tab px-4 py-2.5 text-sm font-bold cursor-pointer {{ $category === 'eksternal' ? 'vintage-btn-primary' : 'vintage-btn-secondary' }}">
+                    aria-pressed="{{ $category === 'eksternal' ? 'true' : 'false' }}"
+                    class="cd-seg-btn {{ $category === 'eksternal' ? 'cd-seg-btn-active' : '' }}">
                     Eksternal
                 </button>
             </div>
         </div>
 
         {{-- Kotak Pencarian & Filter --}}
-        <form wire:submit.prevent="search" class="vintage-card studio-glass-search studio-fade-in studio-search-card">
+        <form wire:submit.prevent="search" class="studio-search-card studio-fade-in">
             <div class="studio-search-wrap">
                 <svg class="studio-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -49,7 +52,7 @@
                     type="text"
                     wire:model.live.debounce.300ms="query"
                     placeholder="Ketikkan nama dokumen, nomor SK, atau kata kunci..."
-                    class="w-full min-h-[56px] px-4 py-3 vintage-input studio-search-input studio-search-input-with-icon" />
+                    class="w-full studio-search-input studio-search-input-with-icon" />
                 <div
                     wire:loading.flex
                     wire:target="query"
@@ -61,10 +64,11 @@
                 </div>
             </div>
 
-            <div>
+            <div class="cd-filter-wrap">
                 <select
                     wire:model.live="document_type"
-                    class="w-full min-h-[56px] px-3 py-2.5 vintage-input studio-filter-pill font-semibold">
+                    aria-label="Filter jenis dokumen"
+                    class="w-full studio-filter-pill">
                     <option value="">Semua Jenis</option>
                     <option value="SK">Surat Keputusan (SK)</option>
                     <option value="SOP">SOP</option>
@@ -75,10 +79,11 @@
                 </select>
             </div>
 
-            <div>
+            <div class="cd-filter-wrap">
                 <select
                     wire:model.live="year"
-                    class="w-full min-h-[56px] px-3 py-2.5 vintage-input studio-filter-pill font-semibold">
+                    aria-label="Filter tahun dokumen"
+                    class="w-full studio-filter-pill">
                     <option value="">Semua Tahun</option>
                     @for ($y = (int) date('Y'); $y >= 2020; $y--)
                         <option value="{{ $y }}">{{ $y }}</option>
@@ -86,18 +91,18 @@
                 </select>
             </div>
 
-            <div>
+            <div class="cd-search-btn-wrap">
                 <button
                     type="submit"
-                    class="w-full min-h-[56px] vintage-btn-primary">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    class="w-full cd-btn-primary">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <span>Cari Dokumen</span>
                 </button>
             </div>
         </form>
 
         {{-- Cek Berkas Sebelum Unggah --}}
-        <div class="vintage-card studio-glass-check studio-fade-in studio-stagger-1 studio-check-card">
+        <div class="studio-check-card studio-fade-in studio-stagger-1">
             <div class="studio-check-head">
                 <span class="studio-icon-tile studio-icon-tile-blue" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -117,24 +122,24 @@
                     type="file"
                     wire:model="checkFile"
                     accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png"
-                    class="flex-1 text-base vintage-input p-2" />
+                    class="cd-file-input" />
 
                 <button
                     type="button"
                     wire:click="checkUploadedFile"
                     wire:loading.attr="disabled"
-                    class="min-h-[56px] vintage-btn-secondary">
+                    class="cd-btn-secondary">
                     <span>Periksa Berkas</span>
                 </button>
             </div>
 
             @error('checkFile')
-                <p class="text-sm font-bold" style="color: #991B1B;">{{ $message }}</p>
+                <p class="cd-error-text">{{ $message }}</p>
             @enderror
 
             @if ($checkStatus === 'identical' && $checkIdentical)
-                <div class="p-4 rounded-xl text-sm space-y-1.5 studio-status-box studio-fade-in" style="background-color: var(--status-rejected-bg); border: 1px solid var(--status-rejected-border); color: var(--status-rejected-text);">
-                    <div class="font-bold text-base">Ditolak — Dokumen Sudah Ada</div>
+                <div class="space-y-1.5 studio-status-box studio-fade-in" style="background-color: var(--status-rejected-bg); border: 1px solid var(--status-rejected-border); color: var(--status-rejected-text);">
+                    <div class="cd-status-title">Ditolak — Dokumen Sudah Ada</div>
                     <div><strong>Judul:</strong> {{ $checkIdentical['judul'] }}</div>
                     <div><strong>Pengunggah:</strong> {{ $checkIdentical['uploader_name'] }}</div>
                     <div><strong>Status:</strong> {{ $checkIdentical['approval_status'] }}</div>
@@ -144,8 +149,8 @@
                     </div>
                 </div>
             @elseif ($checkStatus === 'similar')
-                <div class="p-4 rounded-xl text-sm space-y-2 studio-status-box studio-fade-in" style="background-color: var(--status-pending-bg); border: 1px solid var(--status-pending-border); color: var(--status-pending-text);">
-                    <div class="font-bold text-base">Peringatan: Ditemukan Dokumen Mirip (Boleh Tetap Unggah)</div>
+                <div class="space-y-2 studio-status-box studio-fade-in" style="background-color: var(--status-pending-bg); border: 1px solid var(--status-pending-border); color: var(--status-pending-text);">
+                    <div class="cd-status-title">Peringatan: Ditemukan Dokumen Mirip (Boleh Tetap Unggah)</div>
                     <p>{{ $checkMessage }}</p>
                     <ul class="space-y-1.5 list-disc pl-5">
                         @foreach ($checkSimilar as $cand)
@@ -160,17 +165,17 @@
                         @endforeach
                     </ul>
                     <div class="pt-2">
-                        <a href="/admin/evidence-documents/create" class="vintage-btn-primary">
+                        <a href="/admin/evidence-documents/create" class="cd-btn-primary cd-btn-sm">
                             Tetap Lanjutkan ke Halaman Unggah
                         </a>
                     </div>
                 </div>
             @elseif ($checkStatus === 'clear')
-                <div class="p-4 rounded-xl text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 studio-status-box studio-fade-in" style="background-color: var(--status-approved-bg); border: 1px solid var(--status-approved-border); color: var(--status-approved-text);">
-                    <div class="font-bold text-base">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 studio-status-box studio-fade-in" style="background-color: var(--status-approved-bg); border: 1px solid var(--status-approved-border); color: var(--status-approved-text);">
+                    <div class="cd-status-title">
                         {{ $checkMessage }}
                     </div>
-                    <a href="/admin/evidence-documents/create" class="vintage-btn-success">
+                    <a href="/admin/evidence-documents/create" class="cd-btn-success cd-btn-sm">
                         Unggah Dokumen Baru
                     </a>
                 </div>
@@ -179,14 +184,14 @@
 
         {{-- Ringkasan Status Pengajuan Milik Sendiri (Tanpa Centang di Matriks Resmi) --}}
         @if ($ownSummary['total'] > 0)
-            <div class="p-4 vintage-section flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+            <div class="cd-own-summary">
                 <div>
                     <strong>Status Pengajuan Anda (belum masuk matriks resmi tanpa centang):</strong>
                     Menunggu ({{ $ownSummary['menunggu'] }}),
                     Perlu Revisi ({{ $ownSummary['revisi'] }}),
                     Ditolak ({{ $ownSummary['ditolak'] }}).
                 </div>
-                <a href="/admin/evidence-documents" class="vintage-link whitespace-nowrap">
+                <a href="/admin/evidence-documents" class="cd-link whitespace-nowrap">
                     Lihat Pengajuan Saya &rarr;
                 </a>
             </div>
@@ -195,70 +200,72 @@
         {{-- Tabel Matriks 6 Lembar Kerja (Hanya tampil bila kata kunci pencarian terisi) --}}
         @if (! $hasQuery)
             <div class="vintage-hint-card studio-fade-in studio-stagger-2">
-                <div class="studio-doc-stack" aria-hidden="true">
-                    <span class="studio-doc-sheet studio-doc-sheet-1"></span>
-                    <span class="studio-doc-sheet studio-doc-sheet-2"></span>
-                    <span class="studio-doc-sheet studio-doc-sheet-3"></span>
+                <div class="cd-hint-icon" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
                 </div>
-                Ketik nama dokumen di kotak pencarian untuk melihat dokumen itu ada di Lembar Kerja mana saja.
+                <p class="cd-hint-text">
+                    Ketik nama dokumen di kotak pencarian untuk melihat dokumen itu ada di Lembar Kerja mana saja.
+                </p>
             </div>
         @else
             @php
                 $matrixData = $this->getMatrixData();
                 $allLks = $matrixData['columns']['internal']->merge($matrixData['columns']['eksternal']);
             @endphp
-            <div class="vintage-card overflow-hidden studio-fade-in studio-stagger-2">
+            <div class="cd-matrix-card overflow-hidden studio-fade-in studio-stagger-2">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full text-left border-collapse cd-matrix-table">
                         <thead>
-                            <tr style="background-color: var(--matrix-header-bg); border-bottom: 1px solid var(--border-warm-strong); color: var(--text-main);" class="text-sm font-bold">
-                                <th class="p-3.5 sticky left-0 z-10 studio-doc-name-cell" style="background-color: var(--matrix-header-bg);">
+                            <tr>
+                                <th class="sticky left-0 z-10 studio-doc-name-cell">
                                     Dokumen Bukti Dukung Resmi
                                 </th>
-                                <th class="p-3 text-center studio-col-year">Tahun</th>
-                                <th class="p-3 text-center studio-col-type">Jenis</th>
+                                <th class="text-center studio-col-year">Tahun</th>
+                                <th class="text-center studio-col-type">Jenis</th>
                                 @foreach ($allLks as $lk)
                                     <th class="studio-lk-col" title="{{ $lk->name }} ({{ ucfirst($lk->category) }})">
-                                        <div class="inline-flex text-xs font-bold" data-lk="{{ $lk->code }}">{{ $lk->code }}</div>
+                                        <div class="inline-flex font-semibold" data-lk="{{ $lk->code }}">{{ $lk->code }}</div>
                                     </th>
                                 @endforeach
                                 @if ($canManageMarkup)
-                                    <th class="p-3 text-center studio-col-action" style="border-left: 1px solid var(--border-warm);">
+                                    <th class="text-center studio-col-action">
                                         Aksi
                                     </th>
                                 @endif
                             </tr>
                         </thead>
-                        <tbody class="text-base">
+                        <tbody>
                             @forelse ($matrixData['rows'] as $row)
-                                <tr class="studio-table-row" style="border-bottom: 1px solid var(--border-warm);">
-                                    <td class="p-3.5 sticky left-0 z-10 studio-doc-name-cell" style="background-color: var(--matrix-sticky-bg);">
-                                        <div class="font-bold leading-snug" style="color: var(--text-main);">
+                                <tr class="studio-table-row">
+                                    <td class="sticky left-0 z-10 studio-doc-name-cell">
+                                        <div class="cd-doc-name">
                                             {{ $row['document_name'] }}
                                         </div>
                                         @if ($row['document_number'])
-                                            <div class="text-sm vintage-muted mt-0.5">
+                                            <div class="cd-doc-number">
                                                 Nomor: {{ $row['document_number'] }}
                                             </div>
                                         @endif
                                     </td>
-                                    <td class="p-4 text-center font-semibold num">
+                                    <td class="text-center num cd-doc-year">
                                         {{ $row['year'] }}
                                     </td>
-                                    <td class="p-4 text-center">
+                                    <td class="text-center">
                                         @if (filled($row['document_type']))
-                                            <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-bold vintage-section studio-badge-type">
+                                            <span class="inline-flex studio-badge-type cd-type-badge">
                                                 {{ $row['document_type'] }}
                                             </span>
                                         @else
-                                            <span class="vintage-muted">-</span>
+                                            <span class="cd-muted-dash">-</span>
                                         @endif
                                     </td>
                                     @foreach ($allLks as $lk)
                                         @php
                                             $cell = $row['cells'][$lk->code] ?? ['has_match' => false, 'symbol' => ''];
                                         @endphp
-                                        <td class="p-3 text-center" style="border-left: 1px solid var(--border-warm);">
+                                        <td class="text-center cd-lk-cell">
                                             @if ($cell['has_match'])
                                                 <button
                                                     type="button"
@@ -271,12 +278,11 @@
                                         </td>
                                     @endforeach
                                     @if ($canManageMarkup)
-                                        <td class="p-3 text-center" style="border-left: 1px solid var(--border-warm);">
+                                        <td class="text-center cd-action-cell">
                                             <button
                                                 type="button"
                                                 wire:click="openEditMarkup('{{ $row['document_id'] }}', {{ json_encode($row['selected_lk_ids'] ?? []) }})"
-                                                class="vintage-btn-secondary"
-                                                style="min-height: 44px !important; padding: 0.5rem 0.875rem; font-size: 0.875rem;">
+                                                class="cd-btn-secondary cd-btn-xs">
                                                 Ubah LK
                                             </button>
                                         </td>
@@ -289,25 +295,25 @@
                                             ? (string) $row['external_link']
                                             : null;
                                     @endphp
-                                    <tr style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-warm-strong);">
-                                        <td colspan="{{ count($allLks) + ($canManageMarkup ? 4 : 3) }}" class="p-5">
+                                    <tr class="cd-expanded-row">
+                                        <td colspan="{{ count($allLks) + ($canManageMarkup ? 4 : 3) }}">
                                             <div class="studio-panel-fade flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                                 <div>
-                                                    <div class="font-bold text-base" style="color: var(--text-main);">
+                                                    <div class="cd-expanded-title">
                                                         Unduh / Akses Dokumen: {{ $row['document_name'] }}
                                                     </div>
                                                     @if ($row['document_number'])
-                                                        <div class="text-sm vintage-muted">
+                                                        <div class="cd-doc-number">
                                                             Nomor: {{ $row['document_number'] }}
                                                         </div>
                                                     @endif
                                                 </div>
-                                                <div class="flex flex-wrap items-center gap-3">
+                                                <div class="flex flex-wrap items-center gap-2.5">
                                                     @if (! empty($row['has_file']))
                                                         <a
                                                             href="{{ route('evidence.download', $row['document_id']) }}"
                                                             target="_blank"
-                                                            class="vintage-btn-primary">
+                                                            class="cd-btn-primary cd-btn-sm">
                                                             <span>Unduh Dokumen</span>
                                                         </a>
                                                     @endif
@@ -317,7 +323,7 @@
                                                             href="{{ $safeExternalLink }}"
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            class="vintage-btn-secondary">
+                                                            class="cd-btn-secondary cd-btn-sm">
                                                             <span>Buka Tautan</span>
                                                         </a>
                                                     @endif
@@ -325,7 +331,7 @@
                                                     <button
                                                         type="button"
                                                         wire:click="toggleDownloadSection('{{ $row['document_id'] }}')"
-                                                        class="vintage-btn-secondary">
+                                                        class="cd-btn-secondary cd-btn-sm">
                                                         Tutup
                                                     </button>
                                                 </div>
@@ -335,7 +341,7 @@
                                 @endif
                             @empty
                                 <tr>
-                                    <td colspan="{{ count($allLks) + ($canManageMarkup ? 4 : 3) }}" class="p-10 text-center vintage-muted">
+                                    <td colspan="{{ count($allLks) + ($canManageMarkup ? 4 : 3) }}" class="cd-matrix-empty">
                                         Dokumen belum ada di perpustakaan. Silakan unggah lewat menu Unggah Bukti.
                                     </td>
                                 </tr>
@@ -345,7 +351,7 @@
                 </div>
 
                 @if ($matrixData['paginator']->hasPages())
-                    <div class="p-4" style="border-top: 1px solid var(--border-warm);">
+                    <div class="cd-matrix-pagination">
                         {{ $matrixData['paginator']->links() }}
                     </div>
                 @endif
@@ -355,58 +361,58 @@
         {{-- Modal Ubah Pemetaan LK oleh Admin --}}
         @if ($editingDocId)
             <div class="fixed inset-0 z-50 flex items-center justify-center p-4 studio-modal-backdrop">
-                <div class="w-full max-w-lg vintage-card p-6 space-y-4 studio-fade-in">
-                    <div class="flex items-start justify-between gap-3 pb-3" style="border-bottom: 1px solid var(--border-warm);">
+                <div class="w-full max-w-lg cd-modal-card p-6 space-y-4 studio-fade-in">
+                    <div class="flex items-start justify-between gap-3 pb-3 cd-modal-head">
                         <div>
-                            <h3 class="text-lg font-bold vintage-serif-heading">
+                            <h3 class="cd-modal-title">
                                 Ubah Pilihan Lembar Kerja
                             </h3>
-                            <p class="text-sm vintage-muted mt-0.5 truncate max-w-md">
+                            <p class="cd-modal-sub truncate max-w-md">
                                 {{ $editingDocName }}
                             </p>
                         </div>
                         <button
                             type="button"
                             wire:click="closeEditMarkup"
-                            class="vintage-btn-secondary"
-                            style="min-height: 44px !important; padding: 0.25rem 0.75rem;">
+                            class="cd-btn-secondary cd-btn-xs"
+                            aria-label="Tutup">
                             ✕
                         </button>
                     </div>
 
                     <div class="space-y-3">
-                        <label class="block text-sm font-bold" style="color: var(--text-main);">
+                        <label class="block cd-modal-label">
                             Pilih Lembar Kerja Resmi yang Terkait:
                         </label>
                         <div class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1">
                             @foreach ($this->getAllActiveLks() as $alk)
-                                <label class="flex items-center gap-2.5 p-3 vintage-section cursor-pointer text-sm" data-lk="{{ $alk->code }}">
+                                <label class="flex items-center gap-2.5 p-3 cursor-pointer cd-lk-option" data-lk="{{ $alk->code }}">
                                     <input
                                         type="checkbox"
                                         wire:model="editingLkIds"
                                         value="{{ $alk->id }}"
-                                        class="w-5 h-5 rounded" />
+                                        class="w-4 h-4 rounded" />
                                     <span class="font-bold">{{ $alk->code }}</span>
-                                    <span class="vintage-muted truncate text-xs">({{ $alk->name }})</span>
+                                    <span class="cd-lk-option-name truncate">({{ $alk->name }})</span>
                                 </label>
                             @endforeach
                         </div>
                         @error('editingLkIds')
-                            <p class="text-sm font-bold" style="color: #991B1B;">{{ $message }}</p>
+                            <p class="cd-error-text">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="flex items-center justify-end gap-3 pt-3" style="border-top: 1px solid var(--border-warm);">
+                    <div class="flex items-center justify-end gap-3 pt-3 cd-modal-foot">
                         <button
                             type="button"
                             wire:click="closeEditMarkup"
-                            class="vintage-btn-secondary">
+                            class="cd-btn-secondary">
                             Batal
                         </button>
                         <button
                             type="button"
                             wire:click="saveRevisedMarkup"
-                            class="vintage-btn-primary">
+                            class="cd-btn-primary cd-btn-sm">
                             Simpan Perubahan
                         </button>
                     </div>
