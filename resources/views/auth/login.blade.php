@@ -46,11 +46,7 @@
             --ink-primary: #0F1B2D;
             --ink-secondary: #526071;
             --ink-placeholder: #526071;
-            --ink-hero: #FFFFFF;
-            --ink-hero-sub: rgba(255, 255, 255, 0.85);
             --ink-footer: rgba(255, 255, 255, 0.85);
-            --hero-logo-bg: rgba(255, 255, 255, 0.14);
-            --hero-logo-stroke: rgba(255, 255, 255, 0.85);
 
             --brand-blue: #0077B6;
             --brand-blue-hover: #00629A;
@@ -73,8 +69,6 @@
             --radius-control: 14px;
             --shadow-card: 0 24px 60px rgba(4, 12, 24, 0.28), 0 6px 18px rgba(4, 12, 24, 0.12);
             --shadow-sso: 0 4px 14px rgba(0, 119, 182, 0.26);
-            --shadow-hero-text: 0 2px 12px rgba(4, 12, 24, 0.55);
-            --shadow-hero-logo: drop-shadow(0 2px 10px rgba(4, 12, 24, 0.45));
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -136,59 +130,6 @@
             padding: 32px 16px;
         }
 
-        .login-header {
-            width: 100%;
-            max-width: 460px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-bottom: 24px;
-            animation: cardEnter 250ms var(--ease-out) both;
-            will-change: opacity, transform;
-        }
-
-        .login-logo {
-            height: 60px;
-            width: auto;
-            max-width: 112px;
-            object-fit: contain;
-            margin-bottom: 12px;
-            flex-shrink: 0;
-            filter: var(--shadow-hero-logo);
-        }
-
-        .login-eyebrow {
-            margin: 0 0 8px;
-            font-size: 16px;
-            font-style: italic;
-            font-weight: 600;
-            line-height: 1.4;
-            color: var(--ink-hero);
-            text-shadow: var(--shadow-hero-text);
-        }
-
-        .login-title {
-            margin: 0 0 8px;
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-            color: var(--ink-hero);
-            text-shadow: var(--shadow-hero-text);
-            overflow-wrap: break-word;
-            min-width: 0;
-        }
-
-        .login-subtitle {
-            margin: 0;
-            max-width: 38ch;
-            font-size: 16px;
-            line-height: 1.5;
-            color: var(--ink-hero-sub);
-            text-shadow: var(--shadow-hero-text);
-        }
-
         .login-card {
             width: 100%;
             max-width: 460px;
@@ -207,16 +148,8 @@
         }
 
         @media (min-width: 640px) {
-            .login-logo {
-                height: 72px;
-            }
-
-            .login-title {
-                font-size: 30px;
-            }
-
             .login-card {
-                padding: 32px 40px 40px;
+                padding: 32px;
             }
         }
 
@@ -235,6 +168,42 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .login-logo {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .login-brand-name {
+            font-size: 17px;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.3;
+            color: var(--ink-primary);
+            white-space: nowrap;
+        }
+
+        .login-title {
+            margin: 0 0 24px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--ink-primary);
+            text-align: center;
+            overflow-wrap: break-word;
+            min-width: 0;
         }
 
         .login-alert {
@@ -443,7 +412,6 @@
             font-size: 15px;
             line-height: 1.5;
             color: var(--ink-footer);
-            text-shadow: var(--shadow-hero-text);
             text-align: center;
         }
 
@@ -453,7 +421,6 @@
                 transition: none !important;
             }
 
-            .login-header,
             .login-card,
             .btn-sso,
             .btn-local {
@@ -472,23 +439,22 @@
     <div class="login-backdrop" aria-hidden="true"></div>
 
     <main class="login-shell">
-        <header class="login-header">
-            @if ($logoPath)
-                <img src="{{ $logoPath }}" alt="Logo BPS Kabupaten Tegal" class="login-logo">
-            @else
-                <svg class="login-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="var(--hero-logo-bg)" stroke="var(--hero-logo-stroke)" stroke-width="1.5"/>
-                    <path d="M11 8.5h9.5L25 13v14.5H11V8.5z" stroke="var(--hero-logo-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
-                    <path d="M20.5 8.5V13H25" stroke="var(--hero-logo-stroke)" stroke-width="1.75" stroke-linejoin="round"/>
-                    <rect x="14" y="17.5" width="8" height="3" rx="1.5" fill="var(--brand-orange)"/>
-                </svg>
-            @endif
-            <p class="login-eyebrow">BPS Kabupaten Tegal</p>
-            <h1 id="login-heading" class="login-title">Masuk ke ELKA</h1>
-            <p class="login-subtitle">Silakan masuk memakai akun pegawai BPS atau akun pengelola.</p>
-        </header>
-
         <section class="login-card" aria-labelledby="login-heading">
+            <div class="login-brand">
+                @if ($logoPath)
+                    <img src="{{ $logoPath }}" alt="Logo BPS Kabupaten Tegal" class="login-logo">
+                @else
+                    <svg class="login-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="var(--surface-hover)" stroke="var(--brand-blue)" stroke-width="1.5"/>
+                        <path d="M11 8.5h9.5L25 13v14.5H11V8.5z" stroke="var(--brand-blue)" stroke-width="1.75" stroke-linejoin="round"/>
+                        <path d="M20.5 8.5V13H25" stroke="var(--brand-blue)" stroke-width="1.75" stroke-linejoin="round"/>
+                        <rect x="14" y="17.5" width="8" height="3" rx="1.5" fill="var(--brand-orange)"/>
+                    </svg>
+                @endif
+                <span class="login-brand-name">BPS Kabupaten Tegal</span>
+            </div>
+
+            <h1 id="login-heading" class="login-title">Masuk ke ELKA</h1>
 
             @if (session('error'))
                 <div class="login-alert login-alert-error" role="alert">
