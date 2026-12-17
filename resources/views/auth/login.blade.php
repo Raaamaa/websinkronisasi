@@ -20,32 +20,40 @@
     @endif
 
     <style>
-        /* Hallmark · shape: centered sign-in card over image · genre: utilitarian · theme: BPS Kabupaten Tegal */
+        /* Hallmark · shape: centered sign-in card over image · genre: utilitarian · theme: BPS Kabupaten Tegal · waive: eyebrow-uppercase (by user spec) */
+        @font-face {
+            font-family: "Inter";
+            src: url('{{ asset('fonts/InterVariable.woff2') }}') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             color-scheme: light;
-            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
             --bg-fallback: #081424;
             --overlay-gradient:
-                radial-gradient(ellipse at center, transparent 35%, rgba(4, 12, 24, 0.45) 100%),
-                linear-gradient(180deg, rgba(8, 20, 36, 0.55), rgba(8, 20, 36, 0.80));
+                radial-gradient(ellipse at center, transparent 40%, rgba(4, 12, 24, 0.35) 100%),
+                linear-gradient(180deg, rgba(8, 20, 36, 0.35), rgba(8, 20, 36, 0.70));
 
             --surface-solid: #FFFFFF;
             --surface-hover: #F6F8FA;
-            --glass-bg: rgba(255, 255, 255, 0.92);
-            --glass-border: rgba(255, 255, 255, 0.72);
+            --glass-bg: rgba(255, 255, 255, 0.96);
+            --glass-border: rgba(255, 255, 255, 0.60);
 
             --ink-primary: #0F1B2D;
-            --ink-secondary: #475569;
+            --ink-secondary: #526071;
             --ink-placeholder: #526071;
-            --ink-footer: rgba(255, 255, 255, 0.80);
+            --ink-footer: rgba(255, 255, 255, 0.85);
 
             --brand-blue: #0077B6;
             --brand-blue-hover: #00629A;
             --brand-blue-ink: #FFFFFF;
             --brand-orange: #EB891B;
 
-            --border-input: #64748B;
+            --border-input: #94A3B8;
             --border-divider: #CBD5E1;
             --btn-icon-hover: rgba(15, 27, 45, 0.08);
             --focus-ring: #0077B6;
@@ -57,10 +65,10 @@
             --alert-success-border: #86EFAC;
             --alert-success-ink: #166534;
 
-            --radius-card: 24px;
+            --radius-card: 28px;
             --radius-control: 14px;
-            --shadow-card: 0 20px 50px rgba(4, 12, 24, 0.35), 0 4px 12px rgba(4, 12, 24, 0.16);
-            --shadow-sso: 0 4px 14px rgba(0, 119, 182, 0.28);
+            --shadow-card: 0 24px 60px rgba(4, 12, 24, 0.28), 0 6px 18px rgba(4, 12, 24, 0.12);
+            --shadow-sso: 0 4px 14px rgba(0, 119, 182, 0.26);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -84,13 +92,17 @@
             line-height: 1.5;
             color: var(--ink-primary);
             background-color: var(--bg-fallback);
-            background-image: url('/images/login-bg.jpg');
+            background-image: url('{{ asset('images/login-bg.jpg') }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             overflow-x: clip;
             position: relative;
             isolation: isolate;
+        }
+
+        input, button, select, textarea {
+            font-family: inherit;
         }
 
         .login-backdrop {
@@ -115,14 +127,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
-            padding: 20px 16px;
+            gap: 20px;
+            padding: 32px 16px;
         }
 
         .login-card {
             width: 100%;
-            max-width: 440px;
-            padding: 32px;
+            max-width: 460px;
+            padding: 24px;
             border-radius: var(--radius-card);
             background-color: var(--glass-bg);
             backdrop-filter: blur(12px);
@@ -132,26 +144,13 @@
             color: var(--ink-primary);
             display: flex;
             flex-direction: column;
-            gap: 14px;
             animation: cardEnter 250ms var(--ease-out) both;
             will-change: opacity, transform;
         }
 
         @media (min-width: 640px) {
             .login-card {
-                padding: 36px 40px;
-            }
-        }
-
-        @media (max-height: 768px) and (min-width: 640px) {
-            .login-shell {
-                gap: 12px;
-                padding: 14px 16px;
-            }
-
-            .login-card {
-                padding: 32px 36px;
-                gap: 12px;
+                padding: 40px;
             }
         }
 
@@ -172,51 +171,38 @@
             }
         }
 
-        .login-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .login-logo {
-            height: 56px;
-            width: auto;
-            max-width: 72px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .login-brand-text {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .login-brand-name {
-            font-size: 1.375rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            color: var(--ink-primary);
-        }
-
-        .login-brand-org {
-            font-size: 0.9375rem;
-            line-height: 1.3;
-            color: var(--ink-secondary);
-        }
-
         .login-header {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-logo {
+            height: 64px;
+            width: auto;
+            max-width: 96px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .login-eyebrow {
+            margin: 0 0 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.4;
+            color: var(--ink-secondary);
         }
 
         .login-title {
-            margin: 0;
-            font-size: 1.5rem;
+            margin: 0 0 8px;
+            font-size: 28px;
             font-weight: 700;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
             line-height: 1.2;
             color: var(--ink-primary);
             overflow-wrap: break-word;
@@ -225,17 +211,19 @@
 
         .login-subtitle {
             margin: 0;
-            font-size: 0.9375rem;
-            line-height: 1.4;
+            max-width: 36ch;
+            font-size: 15px;
+            line-height: 1.5;
             color: var(--ink-secondary);
         }
 
         .login-alert {
-            padding: 10px 14px;
+            margin-bottom: 20px;
+            padding: 12px 16px;
             border-radius: var(--radius-control);
-            font-size: 0.9375rem;
+            font-size: 15px;
             font-weight: 600;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         .login-alert-error {
@@ -263,8 +251,7 @@
             background-color: var(--brand-blue);
             color: var(--brand-blue-ink);
             box-shadow: var(--shadow-sso);
-            font-family: var(--font-sans);
-            font-size: 1.0625rem;
+            font-size: 17px;
             font-weight: 700;
             text-decoration: none;
             transition: transform 180ms var(--ease-out);
@@ -290,7 +277,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 0.9375rem;
+            margin: 20px 0;
+            font-size: 15px;
             color: var(--ink-secondary);
         }
 
@@ -305,14 +293,18 @@
         .login-form {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+        }
+
+        .form-field + .form-field {
+            margin-top: 20px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 4px;
-            font-size: 0.9375rem;
+            margin-bottom: 8px;
+            font-size: 15px;
             font-weight: 600;
+            line-height: 1.5;
             color: var(--ink-primary);
         }
 
@@ -328,8 +320,8 @@
             border-radius: var(--radius-control);
             background-color: var(--surface-solid);
             color: var(--ink-primary);
-            font-family: var(--font-sans);
-            font-size: 1.0625rem;
+            font-size: 17px;
+            line-height: 1.5;
         }
 
         .form-input-password {
@@ -344,7 +336,7 @@
         .form-input:focus-visible {
             border-color: var(--focus-ring);
             outline: 3px solid var(--focus-ring);
-            outline-offset: -1px;
+            outline-offset: 2px;
         }
 
         .btn-toggle-pw {
@@ -373,6 +365,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            margin-top: 20px;
         }
 
         .form-checkbox {
@@ -384,7 +377,8 @@
         }
 
         .form-check-label {
-            font-size: 0.9375rem;
+            font-size: 15px;
+            line-height: 1.5;
             color: var(--ink-primary);
             cursor: pointer;
         }
@@ -392,13 +386,13 @@
         .btn-local {
             width: 100%;
             min-height: 56px;
+            margin-top: 24px;
             padding: 12px 20px;
             border: 2px solid var(--brand-blue);
             border-radius: var(--radius-control);
             background-color: var(--surface-solid);
             color: var(--brand-blue);
-            font-family: var(--font-sans);
-            font-size: 1.0625rem;
+            font-size: 17px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 180ms var(--ease-out);
@@ -418,14 +412,15 @@
 
         .field-error {
             display: block;
-            margin-top: 4px;
-            font-size: 0.9375rem;
+            margin-top: 8px;
+            font-size: 15px;
             font-weight: 600;
             color: var(--alert-error-ink);
         }
 
         .login-footer {
-            font-size: 0.9375rem;
+            font-size: 15px;
+            line-height: 1.5;
             color: var(--ink-footer);
             text-align: center;
         }
@@ -455,7 +450,7 @@
 
     <main class="login-shell">
         <section class="login-card" aria-labelledby="login-heading">
-            <header class="login-brand">
+            <header class="login-header">
                 @if ($logoPath)
                     <img src="{{ $logoPath }}" alt="Logo BPS Kabupaten Tegal" class="login-logo">
                 @else
@@ -466,16 +461,10 @@
                         <rect x="14" y="17.5" width="8" height="3" rx="1.5" fill="var(--brand-orange)"/>
                     </svg>
                 @endif
-                <div class="login-brand-text">
-                    <span class="login-brand-name">ELKA</span>
-                    <span class="login-brand-org">BPS Kabupaten Tegal</span>
-                </div>
-            </header>
-
-            <div class="login-header">
+                <p class="login-eyebrow">BPS Kabupaten Tegal</p>
                 <h1 id="login-heading" class="login-title">Masuk ke ELKA</h1>
                 <p class="login-subtitle">Silakan masuk memakai akun pegawai BPS atau akun pengelola.</p>
-            </div>
+            </header>
 
             @if (session('error'))
                 <div class="login-alert login-alert-error" role="alert">
@@ -503,7 +492,7 @@
             <form method="POST" action="{{ route('login', [], false) }}" class="login-form">
                 @csrf
 
-                <div>
+                <div class="form-field">
                     <label for="email" class="form-label">Email atau NIP Pengelola</label>
                     <input
                         id="email"
@@ -519,7 +508,7 @@
                     @enderror
                 </div>
 
-                <div>
+                <div class="form-field">
                     <label for="password" class="form-label">Kata Sandi</label>
                     <div class="input-wrap">
                         <input
