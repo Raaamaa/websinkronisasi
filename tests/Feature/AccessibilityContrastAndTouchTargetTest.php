@@ -101,15 +101,17 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertLessThanOrEqual(5, $backdropCount);
         $this->assertGreaterThanOrEqual(4, $backdropCount);
 
-        // Login stays light (not tied to prefers-color-scheme) and includes decorative 3D stack at >=1024px
+        // Login stays light (not tied to prefers-color-scheme or html.dark) with centered glass card over building photo
         $this->assertStringNotContainsString('prefers-color-scheme: dark', $loginView);
         $this->assertStringNotContainsString('prefers-color-scheme: dark', $forceChangeView);
+        $this->assertStringNotContainsString('html.dark', $loginView);
         $this->assertStringContainsString('aria-hidden="true"', $loginView);
-        $this->assertStringContainsString('min-width: 1024px', $loginView);
-        $this->assertStringContainsString('Cari Cepat', $loginView);
-        $this->assertStringContainsString('Cegah Berkas Ganda', $loginView);
-        $this->assertStringContainsString('Terhubung ke Enam LK', $loginView);
-        $this->assertStringContainsString('clamp(2.5rem, 4vw + 1rem, 4rem)', $loginView);
+        $this->assertStringContainsString('login-bg.jpg', $loginView);
+        $this->assertStringContainsString('backdrop-filter: blur(12px)', $loginView);
+        $this->assertStringContainsString('@supports not (backdrop-filter: blur(1px))', $loginView);
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $loginView);
+        $this->assertStringNotContainsString('Cari Cepat', $loginView);
+        $this->assertStringNotContainsString('login-doc-stack', $loginView);
     }
 
     public function test_dropdown_stacking_fix_six_lk_tokens_and_modern_typography_are_present(): void
