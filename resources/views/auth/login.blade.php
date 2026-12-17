@@ -55,6 +55,7 @@
 
             --border-input: #94A3B8;
             --border-divider: #CBD5E1;
+            --border-brand-divider: rgba(15, 27, 45, 0.12);
             --btn-icon-hover: rgba(15, 27, 45, 0.08);
             --focus-ring: #0077B6;
 
@@ -65,8 +66,8 @@
             --alert-success-border: #86EFAC;
             --alert-success-ink: #166534;
 
-            --radius-card: 28px;
-            --radius-control: 14px;
+            --radius-card: 16px;
+            --radius-control: 10px;
             --shadow-card: 0 24px 60px rgba(4, 12, 24, 0.28), 0 6px 18px rgba(4, 12, 24, 0.12);
             --shadow-sso: 0 4px 14px rgba(0, 119, 182, 0.26);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -175,7 +176,9 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-brand-divider);
         }
 
         .login-logo {
