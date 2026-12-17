@@ -437,4 +437,31 @@ class GuciStyleLoginTest extends TestCase
 
         $this->actingAs($superAdmin)->get('/admin')->assertRedirect('/admin/verification-queue');
     }
+
+    /**
+     * 21. Form pengelola dibungkus <details> tertutup saat normal dan otomatis terbuka saat login gagal.
+     */
+    public function test_local_login_details_is_closed_by_default_and_opens_on_failed_login(): void
+    {
+        $normalResponse = $this->get('/login');
+        $normalResponse->assertOk();
+        $normalHtml = $normalResponse->getContent();
+        $this->assertMatchesRegularExpression('/<details\b(?![^>]*\bopen\b)[^>]*>/', (string) $normalHtml);
+        $this->assertMatchesRegularExpression('/<summary\b[^>]*>.*?Masuk sebagai Pengelola.*?<\/summary>/s', (string) $normalHtml);
+        $normalResponse->assertDontSee('class="login-divider"', false);
+
+        $failedResponse = $this->followingRedirects()->from('/login')->post('/login', [
+            'email' => 'gagal.details@kantor.go.id',
+            'password' => 'passwordsalah',
+        ]);
+        $failedResponse->assertOk();
+        $this->assertMatchesRegularExpression('/<details\b[^>]*\bopen\b[^>]*>/', (string) $failedResponse->getContent());
+
+        $validationResponse = $this->followingRedirects()->from('/login')->post('/login', [
+            'email' => '',
+            'password' => '',
+        ]);
+        $validationResponse->assertOk();
+        $this->assertMatchesRegularExpression('/<details\b[^>]*\bopen\b[^>]*>/', (string) $validationResponse->getContent());
+    }
 }

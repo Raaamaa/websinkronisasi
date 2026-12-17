@@ -54,7 +54,6 @@
             --brand-orange: #EB891B;
 
             --border-input: #94A3B8;
-            --border-divider: #CBD5E1;
             --border-brand-divider: rgba(15, 27, 45, 0.12);
             --btn-icon-hover: rgba(15, 27, 45, 0.08);
             --focus-ring: #0077B6;
@@ -66,8 +65,8 @@
             --alert-success-border: #86EFAC;
             --alert-success-ink: #166534;
 
-            --radius-card: 16px;
-            --radius-control: 10px;
+            --radius-card: 14px;
+            --radius-control: 8px;
             --shadow-card: 0 24px 60px rgba(4, 12, 24, 0.28), 0 6px 18px rgba(4, 12, 24, 0.12);
             --shadow-sso: 0 4px 14px rgba(0, 119, 182, 0.26);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -89,7 +88,7 @@
             display: flex;
             flex-direction: column;
             font-family: var(--font-sans);
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1.5;
             color: var(--ink-primary);
             background-color: var(--bg-fallback);
@@ -133,8 +132,8 @@
 
         .login-card {
             width: 100%;
-            max-width: 460px;
-            padding: 24px;
+            max-width: 380px;
+            padding: 20px;
             border-radius: var(--radius-card);
             background-color: var(--glass-bg);
             backdrop-filter: blur(12px);
@@ -150,7 +149,7 @@
 
         @media (min-width: 640px) {
             .login-card {
-                padding: 32px;
+                padding: 28px;
             }
         }
 
@@ -176,20 +175,20 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding-bottom: 20px;
-            margin-bottom: 24px;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
             border-bottom: 1px solid var(--border-brand-divider);
         }
 
         .login-logo {
-            height: 40px;
+            height: 32px;
             width: auto;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         .login-brand-name {
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 700;
             font-style: italic;
             line-height: 1.3;
@@ -198,8 +197,8 @@
         }
 
         .login-title {
-            margin: 0 0 24px;
-            font-size: 24px;
+            margin: 0 0 20px;
+            font-size: 20px;
             font-weight: 700;
             letter-spacing: -0.02em;
             line-height: 1.2;
@@ -210,10 +209,10 @@
         }
 
         .login-alert {
-            margin-bottom: 20px;
-            padding: 12px 16px;
+            margin-bottom: 16px;
+            padding: 10px 14px;
             border-radius: var(--radius-control);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             line-height: 1.5;
         }
@@ -236,14 +235,14 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            min-height: 56px;
-            padding: 12px 20px;
+            min-height: 48px;
+            padding: 10px 18px;
             border: 1px solid var(--brand-blue-hover);
             border-radius: var(--radius-control);
             background-color: var(--brand-blue);
             color: var(--brand-blue-ink);
             box-shadow: var(--shadow-sso);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             text-decoration: none;
             transition: transform 180ms var(--ease-out);
@@ -260,41 +259,68 @@
         }
 
         .btn-sso-icon {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             flex-shrink: 0;
         }
 
-        .login-divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 20px 0;
-            font-size: 15px;
-            color: var(--ink-secondary);
+        .login-local-details {
+            margin-top: 12px;
         }
 
-        .login-divider::before,
-        .login-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background-color: var(--border-divider);
+        .login-local-summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: var(--radius-control);
+            color: var(--brand-blue);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-local-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .login-local-summary:hover {
+            color: var(--brand-blue-hover);
+            text-decoration: underline;
+        }
+
+        .login-local-chevron {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            transition: transform 180ms var(--ease-out);
+            will-change: transform;
+        }
+
+        .login-local-details[open] .login-local-chevron {
+            transform: rotate(180deg);
         }
 
         .login-form {
             display: flex;
             flex-direction: column;
+            margin-top: 12px;
         }
 
         .form-field + .form-field {
-            margin-top: 20px;
+            margin-top: 16px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 15px;
+            margin-bottom: 6px;
+            font-size: 14px;
             font-weight: 600;
             line-height: 1.5;
             color: var(--ink-primary);
@@ -306,18 +332,18 @@
 
         .form-input {
             width: 100%;
-            height: 56px;
-            padding: 0 16px;
+            height: 48px;
+            padding: 0 14px;
             border: 1.5px solid var(--border-input);
             border-radius: var(--radius-control);
             background-color: var(--surface-solid);
             color: var(--ink-primary);
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1.5;
         }
 
         .form-input-password {
-            padding-right: 54px;
+            padding-right: 48px;
         }
 
         .form-input::placeholder {
@@ -333,7 +359,7 @@
 
         .btn-toggle-pw {
             position: absolute;
-            right: 6px;
+            right: 2px;
             top: 50%;
             transform: translateY(-50%);
             width: 44px;
@@ -356,20 +382,20 @@
         .form-check {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 8px;
+            margin-top: 16px;
         }
 
         .form-checkbox {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
             accent-color: var(--brand-blue);
             cursor: pointer;
         }
 
         .form-check-label {
-            font-size: 15px;
+            font-size: 14px;
             line-height: 1.5;
             color: var(--ink-primary);
             cursor: pointer;
@@ -377,14 +403,14 @@
 
         .btn-local {
             width: 100%;
-            min-height: 56px;
-            margin-top: 24px;
-            padding: 12px 20px;
+            min-height: 48px;
+            margin-top: 20px;
+            padding: 10px 18px;
             border: 2px solid var(--brand-blue);
             border-radius: var(--radius-control);
             background-color: var(--surface-solid);
             color: var(--brand-blue);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 180ms var(--ease-out);
@@ -404,15 +430,15 @@
 
         .field-error {
             display: block;
-            margin-top: 8px;
-            font-size: 15px;
+            margin-top: 6px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--alert-error-ink);
         }
 
         .login-footer {
-            margin-top: 24px;
-            font-size: 15px;
+            margin-top: 20px;
+            font-size: 14px;
             line-height: 1.5;
             color: var(--ink-footer);
             text-align: center;
@@ -426,7 +452,8 @@
 
             .login-card,
             .btn-sso,
-            .btn-local {
+            .btn-local,
+            .login-local-chevron {
                 will-change: auto;
             }
 
@@ -480,66 +507,73 @@
                 <span>Login SSO BPS</span>
             </a>
 
-            <div class="login-divider" role="separator"><span>atau</span></div>
+            <details class="login-local-details"@if ($errors->any() || session('error')) open @endif>
+                <summary class="login-local-summary">
+                    <span>Masuk sebagai Pengelola</span>
+                    <svg class="login-local-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 8 10 12 14 8"/>
+                    </svg>
+                </summary>
 
-            <form method="POST" action="{{ route('login', [], false) }}" class="login-form">
-                @csrf
+                <form method="POST" action="{{ route('login', [], false) }}" class="login-form">
+                    @csrf
 
-                <div class="form-field">
-                    <label for="email" class="form-label">Email atau NIP Pengelola</label>
-                    <input
-                        id="email"
-                        type="text"
-                        name="email"
-                        value="{{ old('email') }}"
-                        required
-                        autofocus
-                        class="form-input"
-                        placeholder="nama@bps.go.id atau 19850101...">
-                    @error('email')
-                        <span class="field-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-field">
-                    <label for="password" class="form-label">Kata Sandi</label>
-                    <div class="input-wrap">
+                    <div class="form-field">
+                        <label for="email" class="form-label">Email atau NIP Pengelola</label>
                         <input
-                            id="password"
-                            type="password"
-                            name="password"
+                            id="email"
+                            type="text"
+                            name="email"
+                            value="{{ old('email') }}"
                             required
-                            autocomplete="current-password"
-                            class="form-input form-input-password"
-                            placeholder="Masukkan kata sandi">
-                        <button
-                            type="button"
-                            id="togglePassword"
-                            aria-label="Tampilkan kata sandi"
-                            class="btn-toggle-pw">
-                            <svg id="eyeShow" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.478 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                            <svg id="eyeHide" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.413 13.4M9.88 5.09A9.77 9.77 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.79 9.79 0 01-4.132 5.411M6.228 6.232A9.785 9.785 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.77 9.77 0 005.147-1.462" />
-                            </svg>
-                        </button>
+                            autofocus
+                            class="form-input"
+                            placeholder="nama@bps.go.id atau 19850101...">
+                        @error('email')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
                     </div>
-                    @error('password')
-                        <span class="field-error">{{ $message }}</span>
-                    @enderror
-                </div>
 
-                <div class="form-check">
-                    <input type="checkbox" name="remember" id="remember" class="form-checkbox">
-                    <label for="remember" class="form-check-label">Ingat saya di peramban ini</label>
-                </div>
+                    <div class="form-field">
+                        <label for="password" class="form-label">Kata Sandi</label>
+                        <div class="input-wrap">
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                required
+                                autocomplete="current-password"
+                                class="form-input form-input-password"
+                                placeholder="Masukkan kata sandi">
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Tampilkan kata sandi"
+                                class="btn-toggle-pw">
+                                <svg id="eyeShow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.478 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <svg id="eyeHide" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587A2 2 0 0013.413 13.4M9.88 5.09A9.77 9.77 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.79 9.79 0 01-4.132 5.411M6.228 6.232A9.785 9.785 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.77 9.77 0 005.147-1.462" />
+                                </svg>
+                            </button>
+                        </div>
+                        @error('password')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
+                    </div>
 
-                <button type="submit" class="btn-local" id="btn-login-local">
-                    Masuk sebagai Pengelola
-                </button>
-            </form>
+                    <div class="form-check">
+                        <input type="checkbox" name="remember" id="remember" class="form-checkbox">
+                        <label for="remember" class="form-check-label">Ingat saya di peramban ini</label>
+                    </div>
+
+                    <button type="submit" class="btn-local" id="btn-login-local">
+                        Masuk
+                    </button>
+                </form>
+            </details>
         </section>
 
         <footer class="login-footer">
