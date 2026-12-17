@@ -120,7 +120,11 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('class="login-divider"', $loginView);
         $this->assertStringNotContainsString('Silakan masuk memakai akun', $loginView);
         $this->assertStringNotContainsString('drop-shadow', $loginView);
-        $this->assertStringNotContainsString('text-shadow', $loginView);
+        $this->assertStringContainsString('#0F2D4A', $loginView);
+        $this->assertStringContainsString('Untuk pegawai BPS', $loginView);
+        $this->assertStringContainsString('#F3F5F8', $loginView);
+        $this->assertStringContainsString('#0093DD', $loginView);
+        $this->assertStringContainsString('text-shadow', $loginView);
     }
 
     public function test_dropdown_stacking_fix_six_lk_tokens_and_modern_typography_are_present(): void
