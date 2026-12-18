@@ -14,6 +14,8 @@ class ListEvidenceDocuments extends ListRecords
 
     protected static ?string $title = 'Unggah Bukti';
 
+    protected ?string $subheading = 'Kirim bukti dukung baru, atau lihat status kiriman Anda.';
+
     protected function getHeaderActions(): array
     {
         return [

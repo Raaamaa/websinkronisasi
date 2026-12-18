@@ -1242,41 +1242,12 @@ thead tr th {
     transition: opacity 180ms var(--ease-out);
 }
 
-[data-lk="KIP"] {
-    background-color: var(--lk-kip-bg) !important;
-    color: var(--lk-kip-text) !important;
-    border-color: var(--lk-kip-border) !important;
-}
-
-[data-lk="PEKPPP"] {
-    background-color: var(--lk-pekppp-bg) !important;
-    color: var(--lk-pekppp-text) !important;
-    border-color: var(--lk-pekppp-border) !important;
-}
-
-[data-lk="ZI"] {
-    background-color: var(--lk-zi-bg) !important;
-    color: var(--lk-zi-text) !important;
-    border-color: var(--lk-zi-border) !important;
-}
-
-[data-lk="SAKIP"] {
-    background-color: var(--lk-sakip-bg) !important;
-    color: var(--lk-sakip-text) !important;
-    border-color: var(--lk-sakip-border) !important;
-}
-
-[data-lk="DATA_SEKTORAL"] {
-    background-color: var(--lk-sektoral-bg) !important;
-    color: var(--lk-sektoral-text) !important;
-    border-color: var(--lk-sektoral-border) !important;
-}
-
-[data-lk="DATA_SEKUNDER"] {
-    background-color: var(--lk-sekunder-bg) !important;
-    color: var(--lk-sekunder-text) !important;
-    border-color: var(--lk-sekunder-border) !important;
-}
+[data-lk="KIP"], .fi-badge.fi-color-lk-kip { background-color: var(--lk-kip-bg) !important; color: var(--lk-kip-text) !important; border-color: var(--lk-kip-border) !important; }
+[data-lk="PEKPPP"], .fi-badge.fi-color-lk-pekppp { background-color: var(--lk-pekppp-bg) !important; color: var(--lk-pekppp-text) !important; border-color: var(--lk-pekppp-border) !important; }
+[data-lk="ZI"], .fi-badge.fi-color-lk-zi { background-color: var(--lk-zi-bg) !important; color: var(--lk-zi-text) !important; border-color: var(--lk-zi-border) !important; }
+[data-lk="SAKIP"], .fi-badge.fi-color-lk-sakip { background-color: var(--lk-sakip-bg) !important; color: var(--lk-sakip-text) !important; border-color: var(--lk-sakip-border) !important; }
+[data-lk="DATA_SEKTORAL"], .fi-badge.fi-color-lk-sektoral { background-color: var(--lk-sektoral-bg) !important; color: var(--lk-sektoral-text) !important; border-color: var(--lk-sektoral-border) !important; }
+[data-lk="DATA_SEKUNDER"], .fi-badge.fi-color-lk-sekunder { background-color: var(--lk-sekunder-bg) !important; color: var(--lk-sekunder-text) !important; border-color: var(--lk-sekunder-border) !important; }
 
 [data-lk] .vintage-muted {
     color: inherit !important;
@@ -1477,69 +1448,38 @@ html.dark .fi-modal-window {
     color: var(--text-main) !important;
 }
 
-.fi-ta-header-ctn,
-.fi-ta-header,
-.fi-ta-header-toolbar,
 .fi-section-header,
 .fi-ta-pagination,
-html.dark .fi-ta-header-ctn,
-html.dark .fi-ta-header,
-html.dark .fi-ta-header-toolbar,
-html.dark .fi-section-header,
-html.dark .fi-ta-pagination {
+html.dark .fi-section-header {
     background-color: var(--bg-surface) !important;
     border-color: var(--border-warm) !important;
     color: var(--text-main) !important;
 }
 
 .fi-ta-table thead,
-.fi-ta-header-cell,
-html.dark .fi-ta-table thead,
-html.dark .fi-ta-header-cell {
-    background-color: var(--matrix-header-bg) !important;
-    color: var(--text-main) !important;
-    border-color: var(--border-warm) !important;
+.fi-ta-header-cell {
+    background-color: var(--cd-matrix-head-bg) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--cd-border) !important;
 }
 
 .fi-ta-row,
-.fi-ta-cell,
-html.dark .fi-ta-row,
-html.dark .fi-ta-cell {
-    background-color: var(--bg-surface) !important;
+.fi-ta-cell {
+    background-color: var(--cd-surface) !important;
     color: var(--text-main) !important;
-    border-color: var(--border-warm) !important;
+    border-color: var(--cd-border-row) !important;
 }
 
 .fi-ta-row:hover,
-.fi-ta-row:hover .fi-ta-cell,
-html.dark .fi-ta-row:hover,
-html.dark .fi-ta-row:hover .fi-ta-cell {
+.fi-ta-row:hover .fi-ta-cell {
     background-color: var(--row-hover-bg) !important;
 }
 
-.fi-ta-empty-state,
-html.dark .fi-ta-empty-state {
-    padding: 3rem 1.5rem !important;
-    background-color: var(--bg-surface) !important;
-}
-
-.fi-ta-empty-state-icon-ctn,
-html.dark .fi-ta-empty-state-icon-ctn {
-    background-color: var(--bg-secondary) !important;
-    border: var(--rule-hair) solid var(--border-warm) !important;
-    border-radius: var(--radius-card) !important;
-}
-
-.fi-ta-empty-state-heading,
-html.dark .fi-ta-empty-state-heading {
-    color: var(--text-main) !important;
-    font-weight: 700 !important;
-}
-
-.fi-ta-empty-state-description,
-html.dark .fi-ta-empty-state-description {
-    color: var(--text-secondary) !important;
-}
+.fi-ta-empty-state { padding: 3rem 1.5rem !important; background-color: var(--cd-surface) !important; }
+.fi-ta-empty-state-icon-ctn { background-color: var(--color-cobalt-soft) !important; border: none !important; border-radius: 14px !important; padding: 14px !important; }
+.fi-ta-empty-state-icon { color: var(--bps-blue) !important; }
+.fi-ta-empty-state-heading { color: var(--text-main) !important; font-size: 18px !important; font-weight: 700 !important; }
+.fi-ta-empty-state-description { color: var(--text-secondary) !important; font-size: 15px !important; }
 
 .fi-input-wrp,
 html.dark .fi-input-wrp {
@@ -1551,14 +1491,10 @@ html.dark .fi-input-wrp {
     --tw-ring-shadow: 0 0 #0000 !important;
 }
 
-.fi-ta-search-field input,
-.fi-ta-search-input input,
 .fi-input-wrp input,
 .fi-input-wrp select,
 .fi-input-wrp textarea,
 .fi-select-input,
-html.dark .fi-ta-search-field input,
-html.dark .fi-ta-search-input input,
 html.dark .fi-input-wrp input,
 html.dark .fi-input-wrp select,
 html.dark .fi-input-wrp textarea,
@@ -1570,8 +1506,6 @@ html.dark .fi-select-input {
     font-size: 1rem !important;
 }
 
-.fi-ta-search-field input::placeholder,
-.fi-ta-search-input input::placeholder,
 .fi-input-wrp input::placeholder,
 .fi-input-wrp textarea::placeholder {
     color: var(--color-muted) !important;
@@ -1915,35 +1849,110 @@ html.dark .bg-gray-100 {
     margin-top: 0.5rem;
 }
 
-/* Halaman daftar (Unggah Bukti): tampilkan judul di samping tombol aksi */
+/* Halaman daftar (Unggah Bukti): header minimalis, 3 kolom lega, badge per LK, tumpuk di HP */
 .fi-resource-list-records-page .fi-header {
-    position: relative;
     justify-content: space-between !important;
-    padding-bottom: 1.25rem !important;
-    margin-bottom: 0.25rem;
-    border-bottom: var(--rule-hair) solid var(--border-warm);
+    align-items: center !important;
+    gap: 16px !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--cd-border);
 }
 
-.fi-resource-list-records-page .fi-header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 72px;
-    height: 3px;
-    border-radius: var(--radius-pill);
-    background: var(--accent-bar);
+.fi-resource-list-records-page .fi-header > div:first-child:has(.fi-header-heading) { display: block !important; min-width: 0; }
+.fi-resource-list-records-page .fi-header-heading { display: block !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.25; letter-spacing: -0.02em; margin: 0; color: var(--text-main); }
+.fi-resource-list-records-page .fi-header-subheading { display: block !important; margin: 6px 0 0 !important; font-size: 15px !important; line-height: 1.5; color: var(--text-secondary) !important; }
+
+.fi-resource-list-records-page .fi-header .fi-ac .fi-btn,
+.fi-resource-list-records-page .fi-ta-empty-state .fi-ta-actions .fi-btn {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 20px !important;
+    border-radius: 12px !important;
+    background: var(--cd-accent) !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
 }
 
-.fi-resource-list-records-page .fi-header > div:first-child:has(.fi-header-heading) {
-    display: block !important;
+.fi-resource-list-records-page .fi-header .fi-ac .fi-btn:hover,
+.fi-resource-list-records-page .fi-ta-empty-state .fi-ta-actions .fi-btn:hover {
+    background: var(--cd-accent-hover) !important;
 }
 
-.fi-resource-list-records-page .fi-header-heading {
-    display: block !important;
-    font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
-    font-weight: 700;
-    margin: 0;
+.fi-resource-list-records-page .fi-ta-ctn,
+html.dark .fi-resource-list-records-page .fi-ta-ctn { border-radius: 14px !important; border: 1px solid var(--cd-border) !important; box-shadow: none !important; background-color: var(--cd-surface) !important; }
+.fi-resource-list-records-page .fi-ta-table { width: 100%; border-collapse: collapse; }
+.fi-resource-list-records-page .fi-ta-header-cell { padding: 12px 16px !important; font-size: 13px !important; font-weight: 600 !important; }
+.fi-resource-list-records-page .fi-ta-row { min-height: 68px; border-bottom: 1px solid var(--cd-border-row) !important; }
+.fi-resource-list-records-page .fi-ta-row:last-child { border-bottom: none !important; }
+.fi-resource-list-records-page .fi-ta-table tbody td { vertical-align: middle; }
+.fi-resource-list-records-page .fi-ta-table tbody td .fi-ta-text { padding: 13px 16px !important; gap: 0; }
+.fi-resource-list-records-page .fi-table-cell-document-name .fi-ta-text-item { gap: 12px !important; align-items: center; }
+.fi-resource-list-records-page .fi-table-cell-document-name .fi-ta-text-item-label { font-size: 15px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--text-main) !important; min-width: 0; overflow-wrap: anywhere; }
+
+.fi-resource-list-records-page .fi-table-cell-document-name .fi-ta-text-item-icon {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    border-radius: 10px !important;
+    background-color: var(--color-cobalt-soft) !important;
+    color: var(--bps-blue) !important;
+    flex-shrink: 0;
+}
+
+.fi-resource-list-records-page .fi-table-cell-document-name .fi-ta-text > p {
+    margin: 6px 0 0 54px !important;
+    padding: 6px 10px !important;
+    border-radius: 8px;
+    background-color: var(--status-rejected-bg) !important;
+    color: var(--status-rejected-text) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    font-weight: 500;
+}
+
+.fi-resource-list-records-page .fi-table-cell-lk-links-lembar-kerja-code .fi-badge,
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge {
+    border-radius: var(--radius-pill) !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    white-space: nowrap;
+}
+
+.fi-resource-list-records-page .fi-table-cell-lk-links-lembar-kerja-code .fi-badge { padding: 3px 10px !important; font-size: 12px !important; font-weight: 600 !important; }
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge { padding: 5px 12px !important; font-size: 13px !important; font-weight: 700 !important; }
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge.fi-color-success { background-color: var(--status-approved-bg) !important; color: var(--status-approved-text) !important; border-color: var(--status-approved-border) !important; }
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge.fi-color-gray { background-color: var(--cd-input-bg) !important; color: var(--text-secondary) !important; border-color: var(--cd-border-strong) !important; }
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge.fi-color-warning { background-color: var(--status-revision-bg) !important; color: var(--status-revision-text) !important; border-color: var(--status-revision-border) !important; }
+.fi-resource-list-records-page .fi-table-cell-approval-status .fi-badge.fi-color-danger { background-color: var(--status-rejected-bg) !important; color: var(--status-rejected-text) !important; border-color: var(--status-rejected-border) !important; }
+.fi-resource-list-records-page .fi-ta-pagination { border-top: 1px solid var(--cd-border-row) !important; padding: 14px 16px !important; }
+.fi-resource-list-records-page .fi-pagination-overview { font-size: 14px !important; color: var(--text-secondary) !important; }
+
+@media (min-width: 1024px) {
+    .fi-resource-list-records-page .fi-ta-content { overflow-x: visible !important; }
+}
+
+@media (max-width: 759px) {
+    .fi-resource-list-records-page .fi-header { flex-direction: column !important; align-items: stretch !important; }
+    .fi-resource-list-records-page .fi-header > div:last-child,
+    .fi-resource-list-records-page .fi-header .fi-ac,
+    .fi-resource-list-records-page .fi-header .fi-ac .fi-btn { width: 100% !important; margin-left: 0 !important; justify-content: center !important; }
+    .fi-resource-list-records-page .fi-ta-table thead { display: none; }
+    .fi-resource-list-records-page .fi-ta-table,
+    .fi-resource-list-records-page .fi-ta-table tbody { display: block; width: 100%; }
+    .fi-resource-list-records-page .fi-ta-table tbody tr.fi-ta-row { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
+    .fi-resource-list-records-page .fi-ta-table tbody td.fi-ta-cell,
+    .fi-resource-list-records-page .fi-ta-table tbody td.fi-ta-actions-cell { display: block; width: 100%; padding: 0 !important; border: none !important; }
+    .fi-resource-list-records-page .fi-ta-table tbody td .fi-ta-text { padding: 0 !important; }
+    .fi-resource-list-records-page .fi-table-cell-document-name { order: 1; }
+    .fi-resource-list-records-page .fi-table-cell-approval-status { order: 2; padding-left: 54px !important; }
+    .fi-resource-list-records-page .fi-table-cell-lk-links-lembar-kerja-code { order: 3; padding-left: 54px !important; }
+    .fi-resource-list-records-page .fi-ta-actions-cell { order: 4; padding-left: 54px !important; }
+    .fi-resource-list-records-page .fi-ta-table tbody td.fi-ta-actions-cell .fi-ta-actions { justify-content: flex-start !important; }
 }
 
 /* Avatar topbar: bulat, bingkai tipis, membesar halus saat hover */

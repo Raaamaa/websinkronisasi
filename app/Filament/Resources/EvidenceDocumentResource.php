@@ -222,45 +222,38 @@ class EvidenceDocumentResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->striped(false)
+            ->defaultPaginationPageOption(10)
+            ->paginationPageOptions([10])
             ->columns([
                 Tables\Columns\TextColumn::make('document_name')
                     ->label('Nama Dokumen')
-                    ->searchable()
-                    ->sortable()
+                    ->icon('heroicon-o-document-text')
                     ->weight('bold')
-                    ->wrap(),
+                    ->wrap()
+                    ->description(function (EvidenceDocument $record): ?string {
+                        if (! in_array($record->approval_status, ['revisi', 'ditolak'], true)) {
+                            return null;
+                        }
 
-                Tables\Columns\TextColumn::make('document_number')
-                    ->label('Nomor Dokumen')
-                    ->searchable()
-                    ->sortable()
-                    ->placeholder('-'),
+                        $notes = trim((string) ($record->approval_notes ?? ''));
 
-                Tables\Columns\TextColumn::make('year')
-                    ->label('Tahun')
-                    ->sortable()
-                    ->alignCenter(),
-
-                Tables\Columns\TextColumn::make('source_type')
-                    ->label('Sumber')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'upload' => 'info',
-                        'link' => 'warning',
-                        'drive' => 'success',
-                        default => 'gray',
-                    })
-                    ->formatStateUsing(fn (string $state): string => match ($state) {
-                        'upload' => 'Unggah Berkas',
-                        'link' => 'Tautan Luar',
-                        'drive' => 'Google Drive',
-                        default => $state,
+                        return $notes !== '' ? $notes : null;
                     }),
 
                 Tables\Columns\TextColumn::make('lkLinks.lembarKerja.code')
                     ->label('Usulan LK')
                     ->badge()
                     ->getStateUsing(fn (EvidenceDocument $record): array => $record->lkLinks->pluck('lembarKerja.code')->filter()->unique()->values()->all())
+                    ->color(fn (string $state): string => match ($state) {
+                        'KIP' => 'lk-kip',
+                        'PEKPPP' => 'lk-pekppp',
+                        'ZI' => 'lk-zi',
+                        'SAKIP' => 'lk-sakip',
+                        'DATA_SEKTORAL' => 'lk-sektoral',
+                        'DATA_SEKUNDER' => 'lk-sekunder',
+                        default => 'gray',
+                    })
                     ->placeholder('-'),
 
                 Tables\Columns\TextColumn::make('approval_status')
@@ -278,37 +271,8 @@ class EvidenceDocumentResource extends Resource
                         'ditolak' => 'Ditolak',
                         default => 'Menunggu Verifikasi',
                     }),
-
-                Tables\Columns\TextColumn::make('approval_notes')
-                    ->label('Catatan Admin')
-                    ->placeholder('-')
-                    ->wrap()
-                    ->color('danger')
-                    ->visible(fn (): bool => true),
-
-                Tables\Columns\TextColumn::make('uploader.name')
-                    ->label('Pengunggah')
-                    ->toggleable(isToggledHiddenByDefault: true),
-
-                Tables\Columns\TextColumn::make('created_at')
-                    ->label('Waktu Unggah')
-                    ->dateTime('d M Y H:i')
-                    ->sortable(),
             ])
-            ->filters([
-                Tables\Filters\SelectFilter::make('approval_status')
-                    ->label('Status Pengajuan')
-                    ->options([
-                        'menunggu' => 'Menunggu Verifikasi',
-                        'disetujui' => 'Disetujui',
-                        'revisi' => 'Perlu Revisi',
-                        'ditolak' => 'Ditolak',
-                    ]),
-
-                Tables\Filters\SelectFilter::make('year')
-                    ->label('Tahun')
-                    ->options(fn () => EvidenceDocument::query()->distinct()->pluck('year', 'year')->toArray()),
-            ])
+            ->filters([])
             ->actions([
                 Tables\Actions\ViewAction::make(),
 
@@ -355,12 +319,12 @@ class EvidenceDocumentResource extends Resource
                     ->modalHeading('Hapus Bukti Dukung')
                     ->modalDescription('Dokumen akan dihapus secara soft-delete. Seluruh relasi kecocokan indikator yang terkait dokumen ini akan disembunyikan.'),
             ])
-            ->emptyStateHeading('Belum Ada Bukti Dukung')
-            ->emptyStateDescription('Mulai ajukan dokumen bukti dukung resmi untuk diverifikasi oleh admin.')
-            ->emptyStateIcon('heroicon-o-arrow-up-tray')
+            ->emptyStateHeading('Belum ada kiriman')
+            ->emptyStateDescription('Klik tombol di bawah untuk mengirim bukti dukung pertama Anda.')
+            ->emptyStateIcon('heroicon-o-document-arrow-up')
             ->emptyStateActions([
                 Tables\Actions\CreateAction::make()
-                    ->label('Unggah Bukti Dukung Sekarang')
+                    ->label('Unggah Bukti')
                     ->icon('heroicon-o-arrow-up-tray')
                     ->button(),
             ])
