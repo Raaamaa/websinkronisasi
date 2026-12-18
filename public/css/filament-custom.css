@@ -78,7 +78,6 @@
     --sidebar-ink-strong: #FFFFFF;
     --sidebar-subtitle: #B9CBDD;
     --sidebar-section-label: #7F9AB5;
-    --sidebar-logo-glow: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 72%);
     --sidebar-toggle-bg: #123A5E;
     --sidebar-toggle-border: rgba(255, 255, 255, 0.25);
     --sidebar-toggle-shadow: 0 2px 6px rgba(15, 27, 45, 0.28);
@@ -511,19 +510,7 @@ aside.fi-sidebar .fi-logo {
 .sb-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-}
-
-.sb-logo-box {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: none;
-    background: var(--sidebar-logo-glow);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    gap: 12px;
 }
 
 .sb-logo-img {
@@ -531,7 +518,7 @@ aside.fi-sidebar .fi-logo {
     height: 40px;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    flex-shrink: 0;
 }
 
 .sb-brand-text {

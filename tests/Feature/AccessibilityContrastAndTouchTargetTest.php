@@ -264,16 +264,19 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('PanelsRenderHook::SIDEBAR_FOOTER', $provider);
         $this->assertStringContainsString('filament.components.sidebar-footer', $provider);
 
-        // Brand header markup: ONLY logo + ELKA + 3-color bar; no "BPS Kabupaten Tegal" or sb-sub
+        // Brand header markup: ONLY plain logo + ELKA + 3-color bar; no wrapper box, no "BPS Kabupaten Tegal", no sb-sub
         $this->assertStringContainsString('sb-brand', $brandLogo);
-        $this->assertStringContainsString('sb-logo-box', $brandLogo);
         $this->assertStringContainsString('sb-logo-img', $brandLogo);
         $this->assertStringContainsString('sb-wordmark', $brandLogo);
         $this->assertStringContainsString('sb-accent-bar', $brandLogo);
+        $this->assertStringNotContainsString('sb-logo-box', $brandLogo);
         $this->assertStringNotContainsString('sb-sub', $brandLogo);
         $this->assertStringNotContainsString('BPS Kabupaten Tegal', $brandLogo);
+        $this->assertStringNotContainsString('.sb-logo-box', $customCss);
         $this->assertStringNotContainsString('.sb-sub', $customCss);
         $this->assertStringNotContainsString('--sidebar-logo-bg', $customCss);
+        $this->assertStringNotContainsString('--sidebar-logo-glow', $customCss);
+        $this->assertStringNotContainsString('drop-shadow', $customCss);
 
         // Decorative 6-book mini shelf footer (non-clickable, aria-hidden on books)
         $this->assertFileExists($sidebarFooterPath);
@@ -286,7 +289,7 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('<a ', $sidebarFooter);
         $this->assertStringNotContainsString('<button', $sidebarFooter);
 
-        // Header brand typography (26px/700, 0.5px tracking), 56x3px bar, 40px logo in 56px radial glow + drop-shadow
+        // Header brand typography (26px/700, 0.5px tracking), 56x3px bar, plain 40px logo aligned with 12px gap
         $this->assertStringContainsString('--sidebar-width: 268px;', $customCss);
         $this->assertStringContainsString('#0C2238', $customCss);
         $this->assertStringContainsString('#123A5E', $customCss);
@@ -298,9 +301,8 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringContainsString('letter-spacing: 0.5px;', $customCss);
         $this->assertStringContainsString('width: 56px;', $customCss);
         $this->assertStringContainsString('width: 40px;', $customCss);
-        $this->assertStringContainsString('radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 72%)', $customCss);
-        $this->assertStringContainsString('drop-shadow(0 0 1px rgba(255, 255, 255, 0.9))', $customCss);
-        $this->assertStringContainsString('drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35))', $customCss);
+        $this->assertStringContainsString('height: 40px;', $customCss);
+        $this->assertMatchesRegularExpression('/\.sb-brand\s*\{[^}]*align-items:\s*center;[^}]*gap:\s*12px;/s', $customCss);
 
         // Canva-style centered edge toggle button (28px circle, #123A5E, hover #0077B6, 16px white chevron, no JS)
         $this->assertStringContainsString('width: 28px !important;', $customCss);
@@ -346,6 +348,8 @@ class AccessibilityContrastAndTouchTargetTest extends TestCase
         $this->assertStringNotContainsString('.studio-wordmark', $customCss);
 
         // WCAG AA contrast verification
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0093DD', '#0C2238'));
+        $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#0093DD', '#081A2C'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#0C2238'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#123A5E'));
         $this->assertGreaterThanOrEqual(4.5, $this->calculateContrastRatio('#FFFFFF', '#0077B6'));
