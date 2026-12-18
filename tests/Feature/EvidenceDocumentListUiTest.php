@@ -140,6 +140,106 @@ class EvidenceDocumentListUiTest extends TestCase
         $response->assertSee('/admin/evidence-documents/create', false);
     }
 
+    public function test_status_tabs_filter_correctly_count_scoped_badges_and_isolate_pegawai_data(): void
+    {
+        $otherPegawai = User::create([
+            'name' => 'Pegawai Lain TabUI',
+            'email' => 'pegawai.other.'.Str::random(6).'@bps.go.id',
+            'role' => 'pegawai',
+            'nip' => '199301012020011'.random_int(100, 999),
+            'password_hash' => bcrypt('password'),
+            'is_active' => true,
+            'must_change_password' => false,
+        ]);
+
+        $ownMenunggu = $this->createDoc('Milik Sendiri Menunggu', 'menunggu', null);
+        $ownRevisi = $this->createDoc('Milik Sendiri Revisi', 'revisi', 'Lengkapi tanda tangan');
+        $ownDisetujui = $this->createDoc('Milik Sendiri Disetujui', 'disetujui', null);
+        $ownDitolak = $this->createDoc('Milik Sendiri Ditolak', 'ditolak', 'Salah periode');
+
+        // Documents belonging to another pegawai must never appear or inflate badges
+        $otherDocs = [
+            $this->createDocFor($otherPegawai, 'Milik Orang Menunggu', 'menunggu', null),
+            $this->createDocFor($otherPegawai, 'Milik Orang Revisi', 'revisi', 'Catatan orang'),
+            $this->createDocFor($otherPegawai, 'Milik Orang Disetujui', 'disetujui', null),
+            $this->createDocFor($otherPegawai, 'Milik Orang Ditolak', 'ditolak', 'Ditolak orang'),
+        ];
+
+        $component = Livewire::actingAs($this->pegawai)
+            ->test(ListEvidenceDocuments::class)
+            ->assertSet('activeTab', 'semua')
+            ->assertSee('Semua')
+            ->assertSee('Menunggu')
+            ->assertSee('Perlu Revisi')
+            ->assertSee('Disetujui')
+            ->assertSee('Ditolak')
+            ->assertSee($ownMenunggu->document_name)
+            ->assertSee($ownRevisi->document_name)
+            ->assertSee($ownDisetujui->document_name)
+            ->assertSee($ownDitolak->document_name);
+
+        foreach ($otherDocs as $otherDoc) {
+            $component->assertDontSee($otherDoc->document_name);
+        }
+
+        // Badge counts match strictly scoped query (4 total, 1 per status)
+        /** @var ListEvidenceDocuments $instance */
+        $instance = $component->instance();
+        $tabs = $instance->getTabs();
+        $this->assertSame(['semua', 'menunggu', 'revisi', 'disetujui', 'ditolak'], array_keys($tabs));
+        $this->assertSame(4, $tabs['semua']->getBadge());
+        $this->assertSame(1, $tabs['menunggu']->getBadge());
+        $this->assertSame(1, $tabs['revisi']->getBadge());
+        $this->assertSame(1, $tabs['disetujui']->getBadge());
+        $this->assertSame(1, $tabs['ditolak']->getBadge());
+
+        // Each tab filters exclusively to its own status
+        $component->set('activeTab', 'menunggu')
+            ->assertSee($ownMenunggu->document_name)
+            ->assertDontSee($ownRevisi->document_name)
+            ->assertDontSee($ownDisetujui->document_name)
+            ->assertDontSee($ownDitolak->document_name)
+            ->assertDontSee($otherDocs[0]->document_name);
+
+        $component->set('activeTab', 'revisi')
+            ->assertSee($ownRevisi->document_name)
+            ->assertDontSee($ownMenunggu->document_name)
+            ->assertDontSee($ownDisetujui->document_name)
+            ->assertDontSee($ownDitolak->document_name)
+            ->assertDontSee($otherDocs[1]->document_name);
+
+        $component->set('activeTab', 'disetujui')
+            ->assertSee($ownDisetujui->document_name)
+            ->assertDontSee($ownMenunggu->document_name)
+            ->assertDontSee($ownRevisi->document_name)
+            ->assertDontSee($ownDitolak->document_name)
+            ->assertDontSee($otherDocs[2]->document_name);
+
+        $component->set('activeTab', 'ditolak')
+            ->assertSee($ownDitolak->document_name)
+            ->assertDontSee($ownMenunggu->document_name)
+            ->assertDontSee($ownRevisi->document_name)
+            ->assertDontSee($ownDisetujui->document_name)
+            ->assertDontSee($otherDocs[3]->document_name);
+
+        // Tab choice persists in URL via Filament built-in #[Url] activeTab
+        $urlResponse = $this->actingAs($this->pegawai)->get('/admin/evidence-documents?activeTab=revisi');
+        $urlResponse->assertOk();
+        $urlResponse->assertSee($ownRevisi->document_name);
+        $urlResponse->assertDontSee($ownMenunggu->document_name);
+    }
+
+    public function test_empty_status_tab_shows_status_empty_message_without_upload_button(): void
+    {
+        $this->createDoc('Hanya Menunggu TabUI', 'menunggu', null);
+
+        $response = $this->actingAs($this->pegawai)->get('/admin/evidence-documents?activeTab=ditolak');
+        $response->assertOk();
+        $response->assertSee('Tidak ada kiriman dengan status ini.');
+        $response->assertDontSee('Belum ada kiriman');
+        $response->assertDontSee('fi-ta-actions', false);
+    }
+
     public function test_unggah_bukti_list_css_enforces_minimal_layout_mobile_stack_and_contrast(): void
     {
         $css = (string) file_get_contents(public_path('css/filament-custom.css'));
@@ -155,6 +255,13 @@ class EvidenceDocumentListUiTest extends TestCase
         $this->assertStringContainsString('.fi-badge.fi-color-lk-sekunder', $css);
         $this->assertStringContainsString('@media (max-width: 759px)', $css);
 
+        // Status filter pill tabs: 44px height, left-aligned, active #F9C78A/#1B2430, horizontal scroll nowrap
+        $this->assertStringContainsString('.fi-resource-list-records-page .fi-tabs', $css);
+        $this->assertStringContainsString('.fi-resource-list-records-page .fi-tabs-item', $css);
+        $this->assertStringContainsString('height: 44px !important;', $css);
+        $this->assertStringContainsString('flex-wrap: nowrap;', $css);
+        $this->assertStringContainsString('overflow-x: auto;', $css);
+
         // Dead toolbar/search CSS pruned; dark mode container kept; no disallowed rules
         $this->assertStringNotContainsString('.fi-ta-search-field', $css);
         $this->assertStringNotContainsString('.fi-ta-search-input', $css);
@@ -168,9 +275,15 @@ class EvidenceDocumentListUiTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, $this->contrastRatio('#004E7A', '#E6F4FC'));
         $this->assertGreaterThanOrEqual(4.5, $this->contrastRatio('#526071', '#F3F5F8'));
         $this->assertGreaterThanOrEqual(4.5, $this->contrastRatio('#9DB0C4', '#1B2A3B'));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrastRatio('#1B2430', '#F9C78A'));
     }
 
     private function createDoc(string $name, string $status, ?string $notes): EvidenceDocument
+    {
+        return $this->createDocFor($this->pegawai, $name, $status, $notes);
+    }
+
+    private function createDocFor(User $owner, string $name, string $status, ?string $notes): EvidenceDocument
     {
         return EvidenceDocument::create([
             'document_name' => $name.' '.Str::random(5),
@@ -179,7 +292,7 @@ class EvidenceDocumentListUiTest extends TestCase
             'source_type' => 'upload',
             'approval_status' => $status,
             'approval_notes' => $notes,
-            'uploaded_by' => $this->pegawai->id,
+            'uploaded_by' => $owner->id,
             'file_hash' => hash('sha256', Str::random(24)),
             'file_path' => 'evidence/list_ui_'.Str::random(8).'.pdf',
             'original_filename' => 'list_ui.pdf',

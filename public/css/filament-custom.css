@@ -1932,11 +1932,57 @@ html.dark .fi-resource-list-records-page .fi-ta-ctn { border-radius: 14px !impor
 .fi-resource-list-records-page .fi-ta-pagination { border-top: 1px solid var(--cd-border-row) !important; padding: 14px 16px !important; }
 .fi-resource-list-records-page .fi-pagination-overview { font-size: 14px !important; color: var(--text-secondary) !important; }
 
+/* Tab filter status berbentuk pil di antara header dan tabel Unggah Bukti */
+.fi-resource-list-records-page .fi-tabs,
+html.dark .fi-resource-list-records-page .fi-tabs {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: var(--radius-pill) !important;
+    background-color: var(--cd-input-bg) !important;
+    border: none !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fi-resource-list-records-page .fi-tabs-item {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+    gap: 8px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: var(--radius-pill) !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.fi-resource-list-records-page .fi-tabs-item-label { font-size: 14px !important; font-weight: 600 !important; color: var(--text-secondary) !important; }
+.fi-resource-list-records-page .fi-tabs-item:not(.fi-active):hover { background-color: var(--row-hover-bg) !important; }
+.fi-resource-list-records-page .fi-tabs-item:not(.fi-active):hover .fi-tabs-item-label { color: var(--text-main) !important; }
+.fi-resource-list-records-page .fi-tabs-item:active { transform: translateY(1px); }
+.fi-resource-list-records-page .fi-tabs-item:focus-visible { outline: 2px solid var(--color-focus) !important; outline-offset: -2px !important; box-shadow: none !important; }
+.fi-resource-list-records-page .fi-tabs-item.fi-active { background-color: var(--cd-seg-active-bg) !important; color: var(--cd-seg-active-ink) !important; }
+.fi-resource-list-records-page .fi-tabs-item.fi-active .fi-tabs-item-label { color: var(--cd-seg-active-ink) !important; font-weight: 700 !important; }
+.fi-resource-list-records-page .fi-tabs-item .fi-badge { padding: 2px 8px !important; min-width: 24px; border-radius: var(--radius-pill) !important; font-size: 12px !important; font-weight: 700 !important; border: none !important; --tw-ring-shadow: 0 0 #0000 !important; background-color: var(--cd-surface) !important; color: var(--text-main) !important; }
+.fi-resource-list-records-page .fi-tabs-item.fi-active .fi-badge { background-color: var(--cd-seg-active-ink) !important; color: var(--cd-seg-active-bg) !important; }
+
 @media (min-width: 1024px) {
     .fi-resource-list-records-page .fi-ta-content { overflow-x: visible !important; }
 }
 
 @media (max-width: 759px) {
+    .fi-resource-list-records-page .fi-tabs { width: 100%; }
     .fi-resource-list-records-page .fi-header { flex-direction: column !important; align-items: stretch !important; }
     .fi-resource-list-records-page .fi-header > div:last-child,
     .fi-resource-list-records-page .fi-header .fi-ac,
