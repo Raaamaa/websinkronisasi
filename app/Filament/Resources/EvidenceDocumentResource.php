@@ -130,7 +130,14 @@ class EvidenceDocumentResource extends Resource
                             ->placeholder('Contoh: SK Tim Kerja Pembangunan Zona Integritas Tahun 2026')
                             ->required()
                             ->maxLength(255)
-                            ->live(onBlur: true)
+                            ->live(debounce: 500)
+                            ->afterStateUpdated(function (?string $state, Forms\Get $get, Forms\Set $set, string $operation, mixed $livewire): void {
+                                if ($operation !== 'create' || ! ($livewire instanceof Pages\CreateEvidenceDocument)) {
+                                    return;
+                                }
+
+                                $livewire->applyLkSuggestion($state, $get, $set);
+                            })
                             ->columnSpanFull(),
 
                         Forms\Components\Hidden::make('year')
@@ -145,13 +152,31 @@ class EvidenceDocumentResource extends Resource
                             ->multiple()
                             ->searchable()
                             ->preload()
+                            ->live(condition: fn (string $operation): bool => $operation === 'create')
+                            ->afterStateUpdated(function (mixed $state, string $operation, mixed $livewire): void {
+                                if ($operation !== 'create' || ! ($livewire instanceof Pages\CreateEvidenceDocument)) {
+                                    return;
+                                }
+
+                                $livewire->markLkIdsUpdated($state);
+                            })
                             ->required()
                             ->minItems(1)
                             ->validationMessages([
                                 'required' => 'Wajib memilih minimal satu Lembar Kerja (LK).',
                                 'min' => 'Wajib memilih minimal satu Lembar Kerja (LK).',
                             ])
-                            ->helperText('Dokumen akan diajukan ke Lembar Kerja yang dipilih sebagai usulan resmi.')
+                            ->helperText(function (string $operation, mixed $livewire): string|HtmlString {
+                                if (
+                                    $operation === 'create'
+                                    && $livewire instanceof Pages\CreateEvidenceDocument
+                                    && filled($livewire->lkSuggestionMessage)
+                                ) {
+                                    return new HtmlString('<span class="font-medium" style="color: var(--bps-blue);">'.e($livewire->lkSuggestionMessage).'</span>');
+                                }
+
+                                return 'Dokumen akan diajukan ke Lembar Kerja yang dipilih sebagai usulan resmi.';
+                            })
                             ->columnSpanFull(),
 
                         Forms\Components\Placeholder::make('similar_warning')

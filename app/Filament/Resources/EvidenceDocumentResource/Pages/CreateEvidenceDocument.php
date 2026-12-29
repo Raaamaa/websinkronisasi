@@ -9,6 +9,8 @@ use App\Filament\Resources\EvidenceDocumentResource;
 use App\Models\EvidenceDocument;
 use App\Models\User;
 use App\Services\Evidence\EvidenceUploadService;
+use App\Services\Evidence\LkSuggestionService;
+use Filament\Forms;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Contracts\Support\Htmlable;
@@ -19,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Throwable;
 
 class CreateEvidenceDocument extends CreateRecord
@@ -26,6 +29,75 @@ class CreateEvidenceDocument extends CreateRecord
     protected static string $resource = EvidenceDocumentResource::class;
 
     protected static string $view = 'filament.resources.evidence-document-resource.pages.create-evidence-document';
+
+    #[Locked]
+    public bool $lkManuallyEdited = false;
+
+    #[Locked]
+    public ?string $lkSuggestionMessage = null;
+
+    /** @var list<string> */
+    #[Locked]
+    public array $lastSuggestedLkIds = [];
+
+    public function applyLkSuggestion(?string $documentName, Forms\Get $get, Forms\Set $set): void
+    {
+        $currentIds = $this->normalizeIdList($get('lk_ids'));
+
+        if ($this->lkManuallyEdited || $currentIds !== $this->lastSuggestedLkIds) {
+            $this->lkManuallyEdited = true;
+            $this->lkSuggestionMessage = null;
+
+            return;
+        }
+
+        /** @var LkSuggestionService $suggestionService */
+        $suggestionService = app(LkSuggestionService::class);
+        $suggestion = $suggestionService->suggest((string) ($documentName ?? ''));
+
+        if ($suggestion === null) {
+            if ($this->lastSuggestedLkIds !== []) {
+                $set('lk_ids', []);
+            }
+            $this->lastSuggestedLkIds = [];
+            $this->lkSuggestionMessage = null;
+
+            return;
+        }
+
+        $suggestedIds = $this->normalizeIdList($suggestion['lk_ids']);
+        $set('lk_ids', $suggestedIds);
+        $this->lastSuggestedLkIds = $suggestedIds;
+        $this->lkSuggestionMessage = $suggestion['message'];
+    }
+
+    public function markLkIdsUpdated(mixed $state): void
+    {
+        $currentIds = $this->normalizeIdList($state);
+
+        if ($currentIds !== $this->lastSuggestedLkIds) {
+            $this->lkManuallyEdited = true;
+            $this->lkSuggestionMessage = null;
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function normalizeIdList(mixed $ids): array
+    {
+        if (! is_array($ids)) {
+            return [];
+        }
+
+        $clean = array_values(array_unique(array_filter(
+            array_map(static fn (mixed $v): string => trim((string) $v), $ids),
+            static fn (string $v): bool => $v !== ''
+        )));
+        sort($clean);
+
+        return $clean;
+    }
 
     public function getTitle(): string
     {

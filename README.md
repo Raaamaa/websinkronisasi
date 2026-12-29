@@ -83,5 +83,6 @@ Untuk mencegah kehilangan data, jadwalkan pencadangan rutin ke disk terpisah ata
 | **Menyalakan Semua Kontainer** | `docker compose up -d` |
 | **Memeriksa Status Kontainer & Worker** | `docker compose ps` |
 | **Menjalankan Suite Pengujian Otomatis** | `timeout -k 10s 300s docker compose exec -T app php artisan test` |
+| **Impor Riwayat Auto-LK dari CSV (STDIN)** | `docker compose exec -T app php artisan elka:import-lk-history - < /path/lokal/riwayat_lk.csv` |
 
 Panduan pemakaian sehari-hari untuk Pegawai, Admin, dan Super Admin tersedia di [**`carapenggunaan.md`**](carapenggunaan.md), serta panduan uji manual tersedia di [**`skenario_testing.md`**](skenario_testing.md).

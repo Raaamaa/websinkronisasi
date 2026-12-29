@@ -33,3 +33,4 @@ yarn-error.log
 
 # Database dumps & local overrides
 docker-compose.override.yml
+*.csv

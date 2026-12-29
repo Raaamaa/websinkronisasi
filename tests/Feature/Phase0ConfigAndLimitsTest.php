@@ -18,9 +18,10 @@ class Phase0ConfigAndLimitsTest extends TestCase
 
     public function test_evidence_config_loads_expected_defaults(): void
     {
-        $this->assertSame(['max_file_size_mb', 'storage_warning_percent'], array_keys(config('evidence')));
+        $this->assertSame(['max_file_size_mb', 'storage_warning_percent', 'auto_lk'], array_keys(config('evidence')));
         $this->assertSame(20, config('evidence.max_file_size_mb'));
         $this->assertSame(80, config('evidence.storage_warning_percent'));
+        $this->assertSame(0.5, config('evidence.auto_lk.similarity_threshold'));
     }
 
     public function test_livewire_config_is_fully_published_with_20mb_rules_and_preserved_subkeys(): void

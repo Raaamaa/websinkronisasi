@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Services\Evidence\DocumentNameNormalizer;
 use App\Services\Search\DocumentSearchService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +28,7 @@ class EvidenceDocument extends Model
 
     protected $fillable = [
         'document_name',
+        'normalized_name',
         'document_number',
         'year',
         'document_type',
@@ -62,7 +65,22 @@ class EvidenceDocument extends Model
         'file_path',
         'extracted_text',
         'uploaded_by',
+        'normalized_name',
     ];
+
+    protected function documentName(): Attribute
+    {
+        return Attribute::make(
+            set: function (?string $value): array {
+                $normalized = $value !== null ? DocumentNameNormalizer::normalize($value) : '';
+
+                return [
+                    'document_name' => $value,
+                    'normalized_name' => $normalized !== '' ? $normalized : null,
+                ];
+            },
+        );
+    }
 
     /**
      * @return array<string, string>
