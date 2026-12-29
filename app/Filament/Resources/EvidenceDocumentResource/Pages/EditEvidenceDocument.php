@@ -63,9 +63,6 @@ class EditEvidenceDocument extends EditRecord
 
         $metadata = [
             'document_name' => $data['document_name'] ?? $record->document_name,
-            'document_number' => $data['document_number'] ?? $record->document_number,
-            'year' => (int) ($data['year'] ?? $record->year),
-            'document_type' => $data['document_type'] ?? $record->document_type,
             'external_link' => $data['external_link'] ?? $record->external_link,
             'description' => $data['description'] ?? null,
         ];

@@ -113,8 +113,13 @@
                                 <div class="flex items-center gap-2.5 flex-wrap mb-1.5">
                                     <span class="{{ $badgeClass }}">{{ $statusLabel }}</span>
                                     <span class="text-sm vintage-muted">
-                                        Tahun {{ $doc->year }} • Jenis: {{ $doc->document_type }}
+                                        Tahun {{ $doc->year }}
                                     </span>
+                                    @if (filled($doc->document_type))
+                                        <span class="text-sm vintage-muted">
+                                            Jenis: {{ $doc->document_type }}
+                                        </span>
+                                    @endif
                                 </div>
 
                                 <h2 class="text-xl font-bold vintage-serif-heading leading-snug">

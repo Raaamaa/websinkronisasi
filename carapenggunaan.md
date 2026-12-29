@@ -58,7 +58,7 @@ Buka menu **Unggah Bukti** (`/admin/evidence-documents`), lalu klik **Unggah Buk
 1. **Pilih Cara Pengajuan:**
    * **Unggah Berkas (maks 20 MB):** Pilih berkas PDF, Word (`.docx`), Excel (`.xlsx`), JPG, atau PNG hingga **20 MB**.
    * **Tempel Tautan:** *Berkas lebih dari 20 MB (mis. video): unggah dulu ke Google Drive, lalu kirim tautannya* (`https://...`).
-2. Lengkapi **Nama Dokumen**, **Nomor Dokumen** (opsional), **Tahun**, **Jenis Dokumen**, dan **Pilih Lembar Kerja (LK)** (**wajib pilih minimal 1 LK**).
+2. Lengkapi **Nama Dokumen** dan **Pilih Lembar Kerja (LK)** (**wajib pilih minimal 1 LK**).
 3. Klik **Kirim Pengajuan Bukti**. Dokumen akan berstatus **Menunggu Verifikasi**.
 4. **Jika Diminta Revisi:** Buka menu **Unggah Bukti**, lihat pesan pada kolom **Catatan Admin**, lalu klik tombol **Revisi** (tombol ini muncul khusus untuk pengunggah asli saat status **Perlu Revisi**). Perbaiki data atau ganti berkas, lalu simpan kembali.
 

@@ -15,7 +15,7 @@
                         Unggah Dokumen Bukti Dukung
                     </h1>
                     <span class="vintage-badge-disetujui">
-                        Tahun {{ date('Y') }}
+                        Tahun {{ now()->year }}
                     </span>
                 </div>
                 <p class="text-base vintage-muted max-w-3xl">

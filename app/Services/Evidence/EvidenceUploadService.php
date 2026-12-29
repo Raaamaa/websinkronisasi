@@ -175,14 +175,18 @@ class EvidenceUploadService
         $fileContent = (string) file_get_contents($file->getRealPath());
         Storage::disk('private')->put($relativeFilePath, $fileContent);
 
+        $year = (isset($metadata['year']) && $metadata['year'] !== '')
+            ? (int) $metadata['year']
+            : now()->year;
+
         try {
-            $document = DB::transaction(function () use ($uuid, $metadata, $relativeFilePath, $file, $inspection, $actor, $lkIds): EvidenceDocument {
+            $document = DB::transaction(function () use ($uuid, $metadata, $year, $relativeFilePath, $file, $inspection, $actor, $lkIds): EvidenceDocument {
                 // Simpan record master EvidenceDocument
                 $document = EvidenceDocument::create([
                     'id' => $uuid,
                     'document_name' => $metadata['document_name'],
                     'document_number' => $metadata['document_number'] ?? null,
-                    'year' => (int) $metadata['year'],
+                    'year' => $year,
                     'document_type' => $metadata['document_type'] ?? null,
                     'external_link' => $metadata['external_link'] ?? null,
                     'file_path' => $relativeFilePath,
@@ -269,7 +273,9 @@ class EvidenceUploadService
             ]);
         }
 
-        $year = isset($metadata['year']) ? (int) $metadata['year'] : (int) date('Y');
+        $year = (isset($metadata['year']) && $metadata['year'] !== '')
+            ? (int) $metadata['year']
+            : now()->year;
         $uuid = (string) Str::uuid();
 
         return DB::transaction(function () use ($uuid, $metadata, $link, $year, $actor, $lkIds): EvidenceDocument {

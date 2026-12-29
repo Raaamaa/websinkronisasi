@@ -87,12 +87,14 @@ class CreateEvidenceDocument extends CreateRecord
 
         $uploadService = app(EvidenceUploadService::class);
 
+        $year = filled($data['year'] ?? null) ? (int) $data['year'] : now()->year;
+
         if ($sourceType === 'link') {
             $metadata = [
                 'document_name' => $data['document_name'],
-                'document_number' => $data['document_number'] ?? null,
-                'year' => (int) $data['year'],
-                'document_type' => $data['document_type'] ?? 'Lainnya',
+                'document_number' => null,
+                'year' => $year,
+                'document_type' => null,
                 'external_link' => $data['external_link'],
                 'description' => $data['description'] ?? null,
             ];
@@ -136,9 +138,9 @@ class CreateEvidenceDocument extends CreateRecord
 
         $metadata = [
             'document_name' => $data['document_name'],
-            'document_number' => $data['document_number'] ?? null,
-            'year' => (int) $data['year'],
-            'document_type' => $data['document_type'] ?? 'Lainnya',
+            'document_number' => null,
+            'year' => $year,
+            'document_type' => null,
             'external_link' => $data['external_link'] ?? null,
             'description' => $data['description'] ?? null,
         ];

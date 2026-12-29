@@ -133,34 +133,10 @@ class EvidenceDocumentResource extends Resource
                             ->live(onBlur: true)
                             ->columnSpanFull(),
 
-                        Forms\Components\TextInput::make('document_number')
-                            ->label('Nomor Dokumen / SK (Opsional)')
-                            ->placeholder('Contoh: B-104/0200/KP.010/2026')
-                            ->maxLength(128)
-                            ->live(onBlur: true)
-                            ->columnSpanFull(),
-
-                        Forms\Components\TextInput::make('year')
-                            ->label('Tahun / Periode')
-                            ->numeric()
-                            ->default((int) date('Y'))
-                            ->minValue(2000)
-                            ->maxValue(2100)
-                            ->required(),
-
-                        Forms\Components\Select::make('document_type')
-                            ->label('Jenis Dokumen')
-                            ->options([
-                                'SK' => 'Surat Keputusan (SK)',
-                                'SOP' => 'Standar Operasional Prosedur (SOP)',
-                                'Laporan' => 'Laporan Kinerja / Kegiatan',
-                                'Surat Edaran' => 'Surat Edaran / Nota Dinas',
-                                'Data' => 'Data / Statistik / Matriks',
-                                'Lainnya' => 'Lainnya',
-                            ])
-                            ->default('SK')
-                            ->required()
-                            ->searchable(),
+                        Forms\Components\Hidden::make('year')
+                            ->default(fn (): int => now()->year)
+                            ->rules(['integer', 'min:2000', 'max:2100'])
+                            ->dehydrated(fn (string $operation): bool => $operation === 'create'),
 
                         Forms\Components\Select::make('lk_ids')
                             ->label('Pilih Lembar Kerja (LK)')
@@ -189,23 +165,25 @@ class EvidenceDocumentResource extends Resource
                                 /** @var DocumentSimilarityService $simService */
                                 $simService = app(DocumentSimilarityService::class);
                                 $excludeId = $record?->id;
-                                $candidates = $simService->findSimilarCandidates($name, $get('document_number'), null, $excludeId, 5);
+                                $candidates = $simService->findSimilarCandidates($name, null, null, $excludeId, 5);
 
-                                if (empty($candidates)) {
+                                if ($candidates->isEmpty()) {
                                     return new HtmlString('<span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">✓ Belum ada dokumen serupa yang terdaftar. Dokumen aman diajukan.</span>');
                                 }
 
                                 $html = '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">';
                                 $html .= '<div class="font-bold mb-1">Perhatian: Ditemukan dokumen mirip di sistem (Maks. 5 kandidat):</div><ul class="list-disc pl-4 space-y-0.5">';
                                 foreach ($candidates as $cand) {
-                                    $html .= '<li><strong>'.e($cand['document_name']).'</strong> ('.round($cand['similarity_score'], 1).'%) '.($cand['document_number'] ? '• No: '.e($cand['document_number']) : '').'</li>';
+                                    $scorePercent = round(min(100.0, ((float) $cand['similarity_score']) * 100), 1);
+                                    $numberSuffix = $cand['document_number'] ? ' (No. '.e($cand['document_number']).')' : '';
+                                    $html .= '<li><strong>'.e($cand['document_name']).'</strong> ('.$scorePercent.'%)'.$numberSuffix.'</li>';
                                 }
                                 $html .= '</ul></div>';
 
                                 return new HtmlString($html);
                             })
                             ->columnSpanFull(),
-                    ])->columns(2),
+                    ]),
 
                 Forms\Components\Section::make('Rinci (opsional)')
                     ->collapsed()
@@ -338,9 +316,15 @@ class EvidenceDocumentResource extends Resource
                 Infolists\Components\Section::make('Rincian Dokumen')
                     ->schema([
                         Infolists\Components\TextEntry::make('document_name')->label('Nama Dokumen'),
-                        Infolists\Components\TextEntry::make('document_number')->label('Nomor Dokumen')->placeholder('-'),
+                        Infolists\Components\TextEntry::make('document_number')
+                            ->label('Nomor Dokumen')
+                            ->placeholder('-')
+                            ->visible(fn (EvidenceDocument $record): bool => filled($record->document_number)),
                         Infolists\Components\TextEntry::make('year')->label('Tahun Dokumen'),
-                        Infolists\Components\TextEntry::make('document_type')->label('Jenis Dokumen')->placeholder('-'),
+                        Infolists\Components\TextEntry::make('document_type')
+                            ->label('Jenis Dokumen')
+                            ->placeholder('-')
+                            ->visible(fn (EvidenceDocument $record): bool => filled($record->document_type)),
                         Infolists\Components\TextEntry::make('source_type')->label('Sumber Pengajuan')->badge(),
                         Infolists\Components\TextEntry::make('approval_status')
                             ->label('Status Verifikasi')
